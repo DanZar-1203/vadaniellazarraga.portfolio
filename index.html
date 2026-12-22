@@ -130,6 +130,9 @@ img { max-width: 100%; display: block; }
 .btn i { font-size: 18px; }
 .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
 .btn-ghost:hover { background: var(--card); box-shadow: none; }
+.socials { display: flex; gap: 0.45rem; align-items: center; }
+.socials a { text-decoration: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--ink); font-size: 21px; transition: background .2s, color .2s, border-color .2s; }
+.socials a:hover, .socials a:focus-visible { background: var(--purple); border-color: var(--purple); color: var(--white); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
 /* Home */
@@ -651,8 +654,13 @@ img { max-width: 100%; display: block; }
           <p class="status" id="copy-status" role="status" aria-live="polite"></p>
           <div class="btn-row">
             <a class="btn" href="mailto:vadaniellazarraga@gmail.com"><i class="ph ph-envelope-simple" aria-hidden="true"></i> Email me</a>
-            <a class="btn btn-ghost" href="https://github.com/DanZar-1203" target="_blank" rel="noopener"><i class="ph ph-github-logo" aria-hidden="true"></i> GitHub</a>
             <a class="btn btn-ghost" href="resume.pdf" data-resume><i class="ph ph-file-pdf" aria-hidden="true"></i> Resume (PDF)</a>
+            <ul class="socials" aria-label="Find me online">
+              <li><a href="https://www.linkedin.com/in/vadaniellazarraga/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a></li>
+              <li><a href="https://www.facebook.com/profile.php?id=61588995747016" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a></li>
+              <li><a href="https://www.instagram.com/daniella.zarraga/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a></li>
+              <li><a href="https://github.com/DanZar-1203" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a></li>
+            </ul>
           </div>
           <div class="setup">
             <h3><i class="ph-duotone ph-laptop" aria-hidden="true"></i> My work setup</h3>
