@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Daniella Zarraga | Vibecoder: websites and apps built with AI</title>
-<meta name="description" content="Daniella Zarraga is a vibecoder from the Philippines who builds websites, online stores and business web apps with AI coding tools like Claude Code.">
+<title>Daniella Zarraga | Vibecoder, Executive Assistant and Social Media Manager</title>
+<meta name="description" content="Daniella Zarraga is a vibecoder, executive assistant and social media manager from the Philippines. She builds websites and web apps with AI, manages social media, and keeps business owners organized.">
 <meta name="theme-color" content="#0B0A12">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Daniella Zarraga | Vibecoder">
-<meta property="og:description" content="Websites, online stores and business web apps, built fast with AI coding tools.">
+<meta property="og:title" content="Daniella Zarraga | Vibecoder, Executive Assistant, Social Media Manager">
+<meta property="og:description" content="Websites and web apps built with AI, social media management and executive support for busy business owners.">
 <meta property="og:url" content="https://danzar-1203.github.io/vadaniellazarraga.portfolio/">
 <meta property="og:image" content="https://danzar-1203.github.io/vadaniellazarraga.portfolio/daniella.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -185,6 +185,9 @@ img { max-width: 100%; display: block; }
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-6 .card.svc { flex-direction: row; align-items: flex-start; gap: 0.8rem; }
+.grid-6 .card.svc > div { display: grid; gap: 0.35rem; }
 .card {
   position: relative; background: linear-gradient(180deg, var(--card), var(--bg-2)); border: 1px solid var(--line);
   border-radius: 20px; padding: clamp(14px, 2.2vh, 22px); display: flex; flex-direction: column; gap: 0.6rem;
@@ -360,6 +363,7 @@ img { max-width: 100%; display: block; }
 
 /* Smaller screens: tabs become an icon bar, panels may scroll inside */
 @media (max-width: 1100px) {
+  .grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-4, .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hire .txt { display: none; }
 }
@@ -385,7 +389,7 @@ img { max-width: 100%; display: block; }
   .tab { padding: 0.55rem 0.6rem; }
   .hire { padding: 0.55rem 0.7rem; }
   .tabs { margin-right: 0; }
-  .grid-4, .grid-5 { grid-template-columns: minmax(0, 1fr); }
+  .grid-4, .grid-5, .grid-6 { grid-template-columns: minmax(0, 1fr); }
   .card-foot { flex-wrap: wrap; }
 }
 @media (min-width: 901px) and (max-height: 720px) {
@@ -405,7 +409,7 @@ img { max-width: 100%; display: block; }
   <header class="top">
     <a class="brand" href="#home" data-goto="home" aria-label="Daniella Zarraga, home">
       <span class="logo" aria-hidden="true">DZ</span>
-      <span><b>Daniella Zarraga</b><small>&lt;vibecoder /&gt;</small></span>
+      <span><b>Daniella Zarraga</b><small>&lt;vibecoder · EA · SMM /&gt;</small></span>
     </a>
 
     <nav class="tabs" role="tablist" aria-label="Portfolio sections">
@@ -425,17 +429,17 @@ img { max-width: 100%; display: block; }
     <section class="panel" role="tabpanel" id="home" aria-labelledby="tab-home" tabindex="0">
       <div class="panel-inner home">
         <div>
-          <span class="eyebrow"><i class="ph ph-sparkle" aria-hidden="true"></i> Vibecoder · building with AI</span>
-          <h1>I turn your idea into a <em>working website or app</em>, fast.</h1>
-          <p class="lede">I'm Daniella, a vibecoder from the Philippines. I build online stores, business websites and web apps with AI coding tools like Claude Code, then get them ready for real customers.</p>
+          <span class="eyebrow"><i class="ph ph-sparkle" aria-hidden="true"></i> Vibecoder · Executive Assistant · Social Media Manager</span>
+          <h1>I build your website, run your socials and <em>keep your business organized</em>.</h1>
+          <p class="lede">I'm Daniella, a vibecoder, executive assistant and social media manager from the Philippines. I build websites and web apps with AI tools like Claude Code, plan and post your social media, and keep your inbox, calendar and CRM in order.</p>
           <div class="btn-row">
             <button class="btn" type="button" data-goto="projects"><i class="ph ph-squares-four" aria-hidden="true"></i> See my projects</button>
             <button class="btn btn-ghost" type="button" data-goto="contact"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i> Let's work together</button>
           </div>
           <div class="chips">
             <span class="chip"><i class="ph-duotone ph-terminal-window" aria-hidden="true"></i> Claude Code</span>
-            <span class="chip"><i class="ph-duotone ph-atom" aria-hidden="true"></i> Next.js · React</span>
-            <span class="chip"><i class="ph-duotone ph-database" aria-hidden="true"></i> PostgreSQL</span>
+            <span class="chip"><i class="ph-duotone ph-megaphone" aria-hidden="true"></i> Social media</span>
+            <span class="chip"><i class="ph-duotone ph-funnel" aria-hidden="true"></i> GoHighLevel</span>
             <span class="chip"><i class="ph-duotone ph-globe" aria-hidden="true"></i> US · UK · AU hours</span>
           </div>
         </div>
@@ -512,33 +516,32 @@ img { max-width: 100%; display: block; }
             <span class="eyebrow"><i class="ph ph-lightning" aria-hidden="true"></i> what I build for you</span>
             <h2>Services</h2>
           </div>
-          <p>Tell me the problem in plain words. I'll build the tool, and you'll review it at every step.</p>
+          <p>Tell me what is taking up your week. I'll build it, post it or handle it, and you review every step.</p>
         </div>
-        <div class="grid grid-5">
+        <div class="grid grid-6">
           <article class="card svc">
             <span class="icon"><i class="ph-duotone ph-globe" aria-hidden="true"></i></span>
-            <h3>Websites</h3>
-            <ul><li><i class="ph ph-check" aria-hidden="true"></i>Portfolio and business sites</li><li><i class="ph ph-check" aria-hidden="true"></i>Landing pages</li><li><i class="ph ph-check" aria-hidden="true"></i>Fast on phones</li></ul>
+            <div><h3>Websites</h3><ul><li><i class="ph ph-check" aria-hidden="true"></i>Portfolio and business sites</li><li><i class="ph ph-check" aria-hidden="true"></i>Landing pages</li><li><i class="ph ph-check" aria-hidden="true"></i>Fast on phones</li></ul></div>
           </article>
           <article class="card svc">
             <span class="icon"><i class="ph-duotone ph-squares-four" aria-hidden="true"></i></span>
-            <h3>Business web apps</h3>
-            <ul><li><i class="ph ph-check" aria-hidden="true"></i>Inventory and stock</li><li><i class="ph ph-check" aria-hidden="true"></i>Bookings and calendars</li><li><i class="ph ph-check" aria-hidden="true"></i>Customer inquiries (CRM)</li></ul>
+            <div><h3>Business web apps</h3><ul><li><i class="ph ph-check" aria-hidden="true"></i>Inventory and stock</li><li><i class="ph ph-check" aria-hidden="true"></i>Bookings and calendars</li><li><i class="ph ph-check" aria-hidden="true"></i>Customer inquiries (CRM)</li></ul></div>
           </article>
           <article class="card svc">
             <span class="icon"><i class="ph-duotone ph-shopping-bag" aria-hidden="true"></i></span>
-            <h3>Online stores</h3>
-            <ul><li><i class="ph ph-check" aria-hidden="true"></i>Product catalog</li><li><i class="ph ph-check" aria-hidden="true"></i>Orders and checkout</li><li><i class="ph ph-check" aria-hidden="true"></i>GCash and Maya QR payments</li></ul>
+            <div><h3>Online stores</h3><ul><li><i class="ph ph-check" aria-hidden="true"></i>Product catalog</li><li><i class="ph ph-check" aria-hidden="true"></i>Orders and checkout</li><li><i class="ph ph-check" aria-hidden="true"></i>GCash and Maya QR payments</li></ul></div>
           </article>
           <article class="card svc">
             <span class="icon"><i class="ph-duotone ph-megaphone" aria-hidden="true"></i></span>
-            <h3>Social media management</h3>
-            <ul><li><i class="ph ph-check" aria-hidden="true"></i>Content plans and captions</li><li><i class="ph ph-check" aria-hidden="true"></i>Branded graphics and Reels</li><li><i class="ph ph-check" aria-hidden="true"></i>Scheduling and analytics</li></ul>
+            <div><h3>Social media management</h3><ul><li><i class="ph ph-check" aria-hidden="true"></i>Content plans and captions</li><li><i class="ph ph-check" aria-hidden="true"></i>Branded graphics and Reels</li><li><i class="ph ph-check" aria-hidden="true"></i>Scheduling and analytics</li></ul></div>
+          </article>
+          <article class="card svc">
+            <span class="icon"><i class="ph-duotone ph-briefcase" aria-hidden="true"></i></span>
+            <div><h3>Executive assistant</h3><ul><li><i class="ph ph-check" aria-hidden="true"></i>Inbox and calendar</li><li><i class="ph ph-check" aria-hidden="true"></i>GoHighLevel CRM and automations</li><li><i class="ph ph-check" aria-hidden="true"></i>Follow-ups and task tracking</li></ul></div>
           </article>
           <article class="card svc">
             <span class="icon"><i class="ph-duotone ph-robot" aria-hidden="true"></i></span>
-            <h3>AI automations</h3>
-            <ul><li><i class="ph ph-check" aria-hidden="true"></i>Content scheduling</li><li><i class="ph ph-check" aria-hidden="true"></i>AI captions and SEO</li><li><i class="ph ph-check" aria-hidden="true"></i>Workflow and admin tools</li></ul>
+            <div><h3>AI automations</h3><ul><li><i class="ph ph-check" aria-hidden="true"></i>Content scheduling</li><li><i class="ph ph-check" aria-hidden="true"></i>AI captions and SEO</li><li><i class="ph ph-check" aria-hidden="true"></i>Workflow and admin tools</li></ul></div>
           </article>
         </div>
         <ol class="steps" aria-label="How we work together">
@@ -547,7 +550,6 @@ img { max-width: 100%; display: block; }
           <li><i class="ph-duotone ph-cursor-click" aria-hidden="true"></i>You test and review</li>
           <li><i class="ph-duotone ph-rocket-launch" aria-hidden="true"></i>We launch it</li>
         </ol>
-        <p class="also"><i class="ph-duotone ph-briefcase" aria-hidden="true"></i>Also available: executive virtual assistant support, from inbox and calendar to CRM in GoHighLevel.</p>
       </div>
     </section>
 
