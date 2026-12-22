@@ -312,21 +312,6 @@ img { max-width: 100%; display: block; }
 .about .bio { display: grid; gap: 0.8rem; color: var(--muted); margin-top: 1rem; max-width: 56ch; }
 .about .bio strong { color: var(--ink); font-weight: 600; }
 .timeline { display: grid; gap: 10px; }
-/* Experience wall: three columns loop forever, the middle one the other way */
-.about { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
-.exp-wall { position: relative; height: min(540px, calc(100dvh - 220px)); min-height: 340px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); }
-.exp-col { overflow: hidden; }
-.exp-track { display: flex; flex-direction: column; animation: exp-up var(--exp-dur, 30s) linear infinite; will-change: transform; }
-.exp-col.down .exp-track { animation-direction: reverse; }
-.exp-wall:hover .exp-track, .exp-wall:focus-within .exp-track { animation-play-state: paused; }
-@keyframes exp-up { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
-.exp-wall .timeline { gap: 0; }
-.exp-wall .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; align-items: start; margin-bottom: 10px; padding: 0.9rem; }
-.exp-wall .timeline b { font-size: 13.5px; line-height: 1.3; }
-.exp-wall .timeline span { font-size: 12.5px; }
-.exp-wall .timeline .icon { width: 34px; height: 34px; font-size: 18px; }
-@media (max-width: 560px) { .exp-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 420px; } .exp-col:nth-child(3) { display: none; } }
 /* Headline reveal: word by word from a 14px blur */
 .reveal .w { display: inline-block; filter: blur(14px); opacity: 0; transition: filter 800ms ease-out, opacity 800ms ease-out; transition-delay: calc(var(--i) * 160ms); }
 .reveal.in .w { filter: blur(0); opacity: 1; }
@@ -421,7 +406,6 @@ img { max-width: 100%; display: block; }
   .marquee-track { animation: none; }
   .marquee ul[aria-hidden="true"] { display: none; }
   .caret { animation: none; }
-  .exp-track { animation: none; }
   .reveal .w { filter: none; opacity: 1; transition: none; }
 }
 </style>
@@ -616,15 +600,13 @@ img { max-width: 100%; display: block; }
             <p>I work remotely from the Philippines, across <strong>US, UK and Australian</strong> time zones.</p>
           </div>
         </div>
-        <div class="exp-wall" id="exp-wall" role="region" aria-label="My experience">
-        <ul class="timeline" id="exp-list">
+        <ul class="timeline">
           <li><span class="icon"><i class="ph-duotone ph-terminal-window" aria-hidden="true"></i></span><div><span class="when">2026 to now</span><b>Vibecoder</b><span>Web apps, online stores and business websites built with Claude Code</span></div></li>
           <li><span class="icon"><i class="ph-duotone ph-megaphone" aria-hidden="true"></i></span><div><span class="when">Sep to Oct 2026</span><b>Social media manager, Mack Maids (part-time)</b><span>Lead-focused content plans and posts that build brand awareness</span></div></li>
           <li><span class="icon"><i class="ph-duotone ph-chart-line-up" aria-hidden="true"></i></span><div><span class="when">Jan to May 2026</span><b>Social media manager intern, Ocean Hive Business Solutions</b><span>Facebook and Instagram content, Canva and CapCut, analytics</span></div></li>
           <li><span class="icon"><i class="ph-duotone ph-briefcase" aria-hidden="true"></i></span><div><span class="when">Jun 2022 to now</span><b>Executive virtual assistant (freelance)</b><span>Inbox, calendar, GoHighLevel CRM and automations, Kajabi to WordPress moves</span></div></li>
           <li><span class="icon"><i class="ph-duotone ph-graduation-cap" aria-hidden="true"></i></span><div><span class="when">2022 to 2026</span><b>BS Information Technology</b><span>Cebu Technological University, Philippines</span></div></li>
         </ul>
-        </div>
       </div>
     </section>
 
@@ -744,33 +726,6 @@ img { max-width: 100%; display: block; }
   copy.removeAttribute('id');
   copy.setAttribute('aria-hidden', 'true');
   list.parentNode.appendChild(copy);
-
-  /* Experience wall: each column holds the list twice, so moving it by
-     exactly half its height lands on an identical frame (no jump) */
-  var wall = document.getElementById('exp-wall');
-  var exp = document.getElementById('exp-list');
-  if (wall && exp) {
-    var items = Array.prototype.slice.call(exp.children);
-    var n = items.length;
-    var starts = [0, Math.round(n / 3), Math.round(2 * n / 3)];
-    wall.removeChild(exp);
-    starts.forEach(function (start, c) {
-      var col = document.createElement('div');
-      col.className = 'exp-col' + (c === 1 ? ' down' : '');
-      var track = document.createElement('div');
-      track.className = 'exp-track';
-      track.style.setProperty('--exp-dur', (c === 1 ? 34 : 30) + 's');
-      for (var k = 0; k < 2; k++) {
-        var ul = document.createElement('ul');
-        ul.className = 'timeline';
-        for (var j = 0; j < n; j++) ul.appendChild(items[(start + j) % n].cloneNode(true));
-        if (c || k) ul.setAttribute('aria-hidden', 'true');
-        track.appendChild(ul);
-      }
-      col.appendChild(track);
-      wall.appendChild(col);
-    });
-  }
 
   /* Headline: wrap each word, then reveal once when it comes into view */
   var head = document.getElementById('headline');
