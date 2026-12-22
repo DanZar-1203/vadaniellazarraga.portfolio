@@ -242,35 +242,59 @@ img { max-width: 100%; display: block; }
 .shot:hover > i, .shot:focus-visible > i { opacity: 1; }
 @media (min-width: 901px) and (max-height: 760px) { .shot img { aspect-ratio: 16 / 7.5; } }
 
-/* Certificates */
-.certs-head { align-items: center; margin-bottom: clamp(12px, 2vh, 18px); }
-.certs-head > div { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
-.certs-head h2 { margin-top: 0; }
-.quote-tile { display: flex; }
+/* Certificates: side text + coverflow */
+.certs { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: clamp(16px, 3vw, 40px); align-items: center; }
+.certs-side h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); margin-top: 0.6rem; }
 .quote {
-  margin: 0; width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; padding: 1rem 1.1rem; border-radius: 16px;
-  background: linear-gradient(160deg, var(--purple), #3A1F96); border: 1px solid var(--purple); color: rgba(255, 255, 255, 0.88); font-size: 12.5px; line-height: 1.45;
+  margin: 1rem 0 0; display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem 1.1rem; border-radius: 16px;
+  background: linear-gradient(160deg, var(--purple), #3A1F96); border: 1px solid var(--purple); color: rgba(255, 255, 255, 0.88); font-size: 13.5px; line-height: 1.5;
 }
 .quote i { font-size: 24px; color: var(--white); }
 .quote strong { color: var(--white); font-weight: 600; }
-.cert-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 14px); }
-.cert {
-  appearance: none; width: 100%; text-align: left; cursor: zoom-in; position: relative; display: flex; flex-direction: column;
-  background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: var(--ink); font: inherit; padding: 0;
-  transition: border-color .2s, transform .2s;
+.cf-wrap { min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.coverflow {
+  --w: clamp(240px, 27vw, 400px);
+  position: relative; width: 100%; height: calc(var(--w) * 0.66 + 70px);
+  perspective: 1100px; perspective-origin: 50% 40%; overflow: hidden; touch-action: pan-y; user-select: none; outline: none;
 }
-.cert:hover { border-color: rgba(124, 77, 255, 0.6); transform: translateY(-2px); }
-.cert img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--white); }
-.cert-txt { display: grid; gap: 0.05rem; padding: 0.5rem 0.75rem 0.6rem; }
-.cert-txt b { font-size: 13.5px; line-height: 1.3; }
-.cert-txt span { font-size: 12px; color: var(--muted); }
-.cert-txt .when { font-family: var(--f-mono); font-size: 11px; color: var(--purple-2); }
-.cert > i { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(11, 10, 18, 0.75); color: var(--white); font-size: 16px; opacity: 0; transition: opacity .2s; }
-.cert:hover > i, .cert:focus-visible > i { opacity: 1; }
+.coverflow:focus-visible { outline: 2px solid var(--purple-2); outline-offset: 4px; border-radius: 16px; }
+.cf-item {
+  position: absolute; top: 10px; left: 50%; width: var(--w); aspect-ratio: 3 / 2; margin-left: calc(var(--w) / -2);
+  appearance: none; border: 0; padding: 0; border-radius: 12px; background: var(--white); cursor: pointer;
+  transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .4s, filter .4s;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  -webkit-box-reflect: below 6px linear-gradient(transparent 62%, rgba(255, 255, 255, 0.22));
+}
+.cf-item img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; pointer-events: none; }
+.cf-item.is-center { cursor: zoom-in; box-shadow: 0 0 0 2px var(--purple), 0 24px 60px rgba(124, 77, 255, 0.35); }
+.cf-caption { text-align: center; display: grid; gap: 0.15rem; min-height: 3.2em; margin-top: 0.4rem; }
+.cf-caption b { font-size: 15px; }
+.cf-caption span { font-size: 13px; color: var(--muted); }
+.cf-controls { display: flex; align-items: center; gap: 0.9rem; margin-top: 0.5rem; }
+.cf-btn { appearance: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; display: grid; place-items: center; font-size: 18px; transition: background .2s, border-color .2s; }
+.cf-btn:hover { background: var(--purple); border-color: var(--purple); color: var(--white); }
+.cf-btn:disabled { opacity: 0.35; cursor: default; background: var(--card); border-color: var(--line); color: var(--ink); }
+.cf-count { font-size: 12.5px; color: var(--muted); min-width: 4ch; text-align: center; }
+.cf-hint { margin-top: 0.5rem; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 0.35rem; }
+.cf-hint i { color: var(--purple-2); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .cf-item { transition: none; } }
 .lightbox { border: 1px solid var(--line); border-radius: 18px; padding: 12px; background: var(--bg-2); color: var(--ink); max-width: min(1100px, 94vw); width: 100%; }
 .lightbox::backdrop { background: rgba(11, 10, 18, 0.85); backdrop-filter: blur(4px); }
 .lightbox img { width: 100%; max-height: 78vh; object-fit: contain; border-radius: 10px; background: var(--white); }
 .lightbox p { margin-top: 0.6rem; font-weight: 600; text-align: center; }
+.resume-box { border: 1px solid var(--line); border-radius: 18px; padding: 0; background: var(--bg-2); color: var(--ink); width: min(820px, 94vw); max-height: 92vh; overflow: hidden; }
+.resume-box[open] { display: flex; flex-direction: column; }
+.resume-box::backdrop { background: rgba(11, 10, 18, 0.85); backdrop-filter: blur(4px); }
+.rb-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--line); }
+.rb-bar b { margin-right: auto; display: inline-flex; align-items: center; gap: 0.45rem; font-size: 14.5px; }
+.rb-bar b i { color: var(--purple-2); font-size: 20px; }
+.rb-dl { min-height: 40px; padding: 0.55rem 1rem; font-size: 13.5px; }
+.rb-close { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; display: grid; place-items: center; font-size: 18px; }
+.rb-close:hover { background: var(--purple); border-color: var(--purple); color: var(--white); }
+.rb-body { overflow: auto; padding: clamp(10px, 2vw, 20px); background: var(--bg); }
+.rb-body img { width: 100%; height: auto; border-radius: 8px; background: var(--white); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
+.rb-dl { white-space: nowrap; }
+@media (max-width: 560px) { .rb-dl { padding: 0.5rem 0.8rem; } .rb-bar b span { display: none; } }
 .lb-close { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer; background: var(--purple); color: var(--white); font-size: 18px; display: grid; place-items: center; }
 
 /* About */
@@ -331,7 +355,6 @@ img { max-width: 100%; display: block; }
 /* Smaller screens: tabs become an icon bar, panels may scroll inside */
 @media (max-width: 1100px) {
   .grid-4, .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cert-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hire .txt { display: none; }
 }
 @media (max-width: 900px) {
@@ -343,8 +366,10 @@ img { max-width: 100%; display: block; }
   .portrait { width: 100%; max-width: 360px; margin-inline: auto; aspect-ratio: 1 / 1; }
   .term { left: 50%; transform: translateX(-50%); bottom: 0; }
   .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
-  .grid-4, .grid-5, .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .certs-head { align-items: start; }
+  .grid-4, .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .certs { grid-template-columns: minmax(0, 1fr); }
+  .coverflow { --w: min(68vw, 320px); }
+  .quote { font-size: 13px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .panel-head { flex-direction: column; align-items: start; }
 }
@@ -386,7 +411,7 @@ img { max-width: 100%; display: block; }
       <button class="tab" type="button" role="tab" id="tab-contact" aria-controls="contact" aria-selected="false" tabindex="-1"><i class="ph-duotone ph-paper-plane-tilt" aria-hidden="true"></i><span>Contact</span></button>
     </nav>
 
-    <a class="hire" href="resume.pdf" target="_blank" rel="noopener"><i class="ph-duotone ph-file-pdf" aria-hidden="true"></i><span class="txt">Resume</span></a>
+    <a class="hire" href="resume.pdf" data-resume><i class="ph-duotone ph-file-pdf" aria-hidden="true"></i><span class="txt">Resume</span></a>
   </header>
 
   <main class="stage">
@@ -522,23 +547,30 @@ img { max-width: 100%; display: block; }
 
     <!-- CERTIFICATES -->
     <section class="panel" role="tabpanel" id="certificates" aria-labelledby="tab-certificates" tabindex="0" hidden>
-      <div class="panel-inner">
-        <div class="panel-head certs-head">
-          <div>
-            <span class="eyebrow"><i class="ph ph-seal-check" aria-hidden="true"></i> always learning</span>
-            <h2>Certificates</h2>
-          </div>
+      <div class="panel-inner certs">
+        <div class="certs-side">
+          <span class="eyebrow"><i class="ph ph-seal-check" aria-hidden="true"></i> always learning</span>
+          <h2>Certificates</h2>
+          <blockquote class="quote"><i class="ph-duotone ph-quotes" aria-hidden="true"></i><p>Before I fell in love with building websites, I fell in love with learning. Knowledge is the best investment, so I trained in bookkeeping, customer service, e-commerce and entrepreneurship, and social media management, and I'm now upskilling in GoHighLevel and as an AI Specialist. <strong>My experience is still growing, but my learning has no limits.</strong></p></blockquote>
         </div>
-        <ul class="cert-grid">
-          <li class="quote-tile"><blockquote class="quote"><i class="ph-duotone ph-quotes" aria-hidden="true"></i><p>Before I fell in love with building websites, I fell in love with learning. Knowledge is the best investment, so I trained in bookkeeping, customer service, e-commerce and entrepreneurship, and social media management, and I'm now upskilling in GoHighLevel and as an AI Specialist. <strong>My experience is still growing, but my learning has no limits.</strong></p></blockquote></li>
-          <li><button class="cert" type="button" data-src="certificates/bookkeeping-quickbooks.jpg" data-title="Online Bookkeeping Made Easy"><img src="certificates/bookkeeping-quickbooks.jpg" alt="Certificate: Online Bookkeeping Made Easy" loading="lazy" width="1400" height="900"><span class="cert-txt"><b>Online Bookkeeping Made Easy</b><span>Bookkeeping and QuickBooks Online</span><span class="when">Jun 2023</span></span><i class="ph ph-arrows-out" aria-hidden="true"></i></button></li>
-          <li><button class="cert" type="button" data-src="certificates/keyword-research-surge.jpg" data-title="Social Media Series 1: Keyword Research"><img src="certificates/keyword-research-surge.jpg" alt="Certificate: Social Media Series 1: Keyword Research" loading="lazy" width="1400" height="900"><span class="cert-txt"><b>Social Media Series 1: Keyword Research</b><span>Surge Marketplace</span><span class="when">Mar 2022</span></span><i class="ph ph-arrows-out" aria-hidden="true"></i></button></li>
-          <li><button class="cert" type="button" data-src="certificates/data-analytics-excel.jpg" data-title="Data Analytics with Excel for Beginners"><img src="certificates/data-analytics-excel.jpg" alt="Certificate: Data Analytics with Excel for Beginners" loading="lazy" width="1400" height="900"><span class="cert-txt"><b>Data Analytics with Excel for Beginners</b><span>Refocus Digital Academy</span></span><i class="ph ph-arrows-out" aria-hidden="true"></i></button></li>
-          <li><button class="cert" type="button" data-src="certificates/ecommerce-entrepreneurship.jpg" data-title="e-Commerce and Entrepreneurship"><img src="certificates/ecommerce-entrepreneurship.jpg" alt="Certificate: e-Commerce and Entrepreneurship" loading="lazy" width="1400" height="900"><span class="cert-txt"><b>e-Commerce and Entrepreneurship</b><span>KnowledgeShare Online Tutorials</span><span class="when">Aug 2021</span></span><i class="ph ph-arrows-out" aria-hidden="true"></i></button></li>
-          <li><button class="cert" type="button" data-src="certificates/general-virtual-assistant.jpg" data-title="General Virtual Assistant"><img src="certificates/general-virtual-assistant.jpg" alt="Certificate: General Virtual Assistant" loading="lazy" width="1400" height="900"><span class="cert-txt"><b>General Virtual Assistant</b><span>KnowledgeShare Online Tutorials</span><span class="when">Aug 2021</span></span><i class="ph ph-arrows-out" aria-hidden="true"></i></button></li>
-          <li><button class="cert" type="button" data-src="certificates/customer-service.jpg" data-title="Customer Service"><img src="certificates/customer-service.jpg" alt="Certificate: Customer Service" loading="lazy" width="1400" height="900"><span class="cert-txt"><b>Customer Service</b><span>KnowledgeShare Online Tutorials</span><span class="when">Aug 2021</span></span><i class="ph ph-arrows-out" aria-hidden="true"></i></button></li>
-          <li><button class="cert" type="button" data-src="certificates/call-center.jpg" data-title="Call Center Jobs"><img src="certificates/call-center.jpg" alt="Certificate: Call Center Jobs" loading="lazy" width="1400" height="900"><span class="cert-txt"><b>Call Center Jobs</b><span>KnowledgeShare Online Tutorials</span><span class="when">Aug 2021</span></span><i class="ph ph-arrows-out" aria-hidden="true"></i></button></li>
-        </ul>
+        <div class="cf-wrap">
+          <div class="coverflow" id="coverflow" tabindex="0" aria-roledescription="carousel" aria-label="Certificates. Use the left and right arrow keys to browse.">
+            <button class="cf-item" type="button" data-src="certificates/bookkeeping-quickbooks.jpg" data-title="Online Bookkeeping Made Easy" data-org="Bookkeeping and QuickBooks Online" data-when="Jun 2023" aria-label="Online Bookkeeping Made Easy, Bookkeeping and QuickBooks Online"><img src="certificates/bookkeeping-quickbooks.jpg" alt="Certificate: Online Bookkeeping Made Easy" width="1400" height="900" draggable="false"></button>
+            <button class="cf-item" type="button" data-src="certificates/keyword-research-surge.jpg" data-title="Social Media Series 1: Keyword Research" data-org="Surge Marketplace" data-when="Mar 2022" aria-label="Social Media Series 1: Keyword Research, Surge Marketplace"><img src="certificates/keyword-research-surge.jpg" alt="Certificate: Social Media Series 1: Keyword Research" width="1400" height="900" draggable="false"></button>
+            <button class="cf-item" type="button" data-src="certificates/data-analytics-excel.jpg" data-title="Data Analytics with Excel for Beginners" data-org="Refocus Digital Academy" data-when="" aria-label="Data Analytics with Excel for Beginners, Refocus Digital Academy"><img src="certificates/data-analytics-excel.jpg" alt="Certificate: Data Analytics with Excel for Beginners" width="1400" height="900" draggable="false"></button>
+            <button class="cf-item" type="button" data-src="certificates/ecommerce-entrepreneurship.jpg" data-title="e-Commerce and Entrepreneurship" data-org="KnowledgeShare Online Tutorials" data-when="Aug 2021" aria-label="e-Commerce and Entrepreneurship, KnowledgeShare Online Tutorials"><img src="certificates/ecommerce-entrepreneurship.jpg" alt="Certificate: e-Commerce and Entrepreneurship" width="1400" height="900" draggable="false"></button>
+            <button class="cf-item" type="button" data-src="certificates/general-virtual-assistant.jpg" data-title="General Virtual Assistant" data-org="KnowledgeShare Online Tutorials" data-when="Aug 2021" aria-label="General Virtual Assistant, KnowledgeShare Online Tutorials"><img src="certificates/general-virtual-assistant.jpg" alt="Certificate: General Virtual Assistant" width="1400" height="900" draggable="false"></button>
+            <button class="cf-item" type="button" data-src="certificates/customer-service.jpg" data-title="Customer Service" data-org="KnowledgeShare Online Tutorials" data-when="Aug 2021" aria-label="Customer Service, KnowledgeShare Online Tutorials"><img src="certificates/customer-service.jpg" alt="Certificate: Customer Service" width="1400" height="900" draggable="false"></button>
+            <button class="cf-item" type="button" data-src="certificates/call-center.jpg" data-title="Call Center Jobs" data-org="KnowledgeShare Online Tutorials" data-when="Aug 2021" aria-label="Call Center Jobs, KnowledgeShare Online Tutorials"><img src="certificates/call-center.jpg" alt="Certificate: Call Center Jobs" width="1400" height="900" draggable="false"></button>
+          </div>
+          <div class="cf-caption" aria-live="polite"><b id="cf-title"></b><span id="cf-meta"></span></div>
+          <div class="cf-controls">
+            <button type="button" class="cf-btn" id="cf-prev" aria-label="Previous certificate"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+            <span class="cf-count mono" id="cf-count"></span>
+            <button type="button" class="cf-btn" id="cf-next" aria-label="Next certificate"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
+          </div>
+          <p class="cf-hint"><i class="ph ph-hand-swipe-right" aria-hidden="true"></i> Swipe, use the arrows, or click the center certificate to view it large.</p>
+        </div>
       </div>
     </section>
 
@@ -576,7 +608,7 @@ img { max-width: 100%; display: block; }
           <div class="btn-row">
             <a class="btn" href="mailto:vadaniellazarraga@gmail.com"><i class="ph ph-envelope-simple" aria-hidden="true"></i> Email me</a>
             <a class="btn btn-ghost" href="https://github.com/DanZar-1203" target="_blank" rel="noopener"><i class="ph ph-github-logo" aria-hidden="true"></i> GitHub</a>
-            <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener"><i class="ph ph-file-pdf" aria-hidden="true"></i> Resume (PDF)</a>
+            <a class="btn btn-ghost" href="resume.pdf" data-resume><i class="ph ph-file-pdf" aria-hidden="true"></i> Resume (PDF)</a>
           </div>
         </div>
         <aside class="clocks" aria-labelledby="clock-title">
@@ -619,6 +651,15 @@ img { max-width: 100%; display: block; }
     </div>
   </div>
 </div>
+
+<dialog class="resume-box" id="resume-box" aria-labelledby="resume-title">
+  <div class="rb-bar">
+    <b id="resume-title"><i class="ph-duotone ph-file-pdf" aria-hidden="true"></i><span>Daniella Zarraga, resume</span></b>
+    <a class="btn rb-dl" href="resume.pdf" download="Daniella-Zarraga-Resume.pdf"><i class="ph ph-download-simple" aria-hidden="true"></i> Download PDF</a>
+    <button class="rb-close" type="button" id="rb-close" aria-label="Close resume"><i class="ph ph-x" aria-hidden="true"></i></button>
+  </div>
+  <div class="rb-body"><img src="resume/page-1.jpg" alt="Daniella Zarraga's resume, page 1: Executive Assistant, experience, skills, education and certifications" width="1275" height="1650" loading="lazy"></div>
+</dialog>
 
 <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
   <button class="lb-close" type="button" id="lb-close" aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button>
@@ -726,17 +767,104 @@ img { max-width: 100%; display: block; }
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lb-img');
   var lbTitle = document.getElementById('lb-title');
-  Array.prototype.forEach.call(document.querySelectorAll('.cert, .shot'), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('.shot'), function (b) {
     b.addEventListener('click', function () {
       var t = b.getAttribute('data-title');
       var src = b.getAttribute('data-src');
       if (!lb || typeof lb.showModal !== 'function') { window.open(src, '_blank'); return; }
       lbImg.src = src;
-      lbImg.alt = (b.classList.contains('shot') ? 'Preview of ' : 'Certificate: ') + t;
+      lbImg.alt = 'Preview of ' + t;
       lbTitle.textContent = t;
       lb.showModal();
     });
   });
+  function openLb(src, alt, t) {
+    if (!lb || typeof lb.showModal !== 'function') { window.open(src, '_blank'); return; }
+    lbImg.src = src; lbImg.alt = alt; lbTitle.textContent = t; lb.showModal();
+  }
+
+  /* Resume pop-up with a download button */
+  var rb = document.getElementById('resume-box');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-resume]'), function (a) {
+    a.addEventListener('click', function (e) {
+      if (!rb || typeof rb.showModal !== 'function') return;
+      e.preventDefault();
+      rb.showModal();
+    });
+  });
+  if (rb) {
+    document.getElementById('rb-close').addEventListener('click', function () { rb.close(); });
+    rb.addEventListener('click', function (e) { if (e.target === rb) rb.close(); });
+  }
+
+  /* Certificates coverflow: center faces forward, sides turn 58deg toward it */
+  var cf = document.getElementById('coverflow');
+  if (cf) {
+    var cards = Array.prototype.slice.call(cf.querySelectorAll('.cf-item'));
+    var cur = Math.floor(cards.length / 2), ANGLE = 58;
+    var cfTitle = document.getElementById('cf-title'), cfMeta = document.getElementById('cf-meta'), cfCount = document.getElementById('cf-count');
+    var prev = document.getElementById('cf-prev'), next = document.getElementById('cf-next');
+    function layout() {
+      var w = cards[0].offsetWidth || 300;
+      var gapFirst = w * 0.62, gapRest = w * 0.2;
+      cards.forEach(function (c, i) {
+        var d = i - cur, a = Math.abs(d), sign = d < 0 ? -1 : 1;
+        var x = d === 0 ? 0 : sign * (gapFirst + (a - 1) * gapRest);
+        var z = d === 0 ? 60 : -140 - (a - 1) * 40;
+        var r = d === 0 ? 0 : -sign * ANGLE;
+        c.style.transform = 'translateX(' + x + 'px) translateZ(' + z + 'px) rotateY(' + r + 'deg)';
+        c.style.zIndex = String(100 - a);
+        c.style.opacity = a > 3 ? '0' : '1';
+        c.style.filter = d === 0 ? 'none' : 'brightness(' + (0.82 - a * 0.08) + ')';
+        c.style.pointerEvents = a > 3 ? 'none' : 'auto';
+        c.classList.toggle('is-center', d === 0);
+        c.tabIndex = d === 0 ? 0 : -1;
+        c.setAttribute('aria-hidden', a > 3 ? 'true' : 'false');
+      });
+      var c0 = cards[cur];
+      cfTitle.textContent = c0.getAttribute('data-title');
+      var when = c0.getAttribute('data-when');
+      cfMeta.textContent = c0.getAttribute('data-org') + (when ? ' · ' + when : '');
+      cfCount.textContent = (cur + 1) + ' / ' + cards.length;
+      prev.disabled = cur === 0; next.disabled = cur === cards.length - 1;
+    }
+    function goTo(i) { cur = Math.max(0, Math.min(cards.length - 1, i)); layout(); }
+    cards.forEach(function (c, i) {
+      c.addEventListener('click', function () {
+        if (dragged) return;
+        if (i === cur) openLb(c.getAttribute('data-src'), 'Certificate: ' + c.getAttribute('data-title'), c.getAttribute('data-title'));
+        else goTo(i);
+      });
+    });
+    prev.addEventListener('click', function () { goTo(cur - 1); });
+    next.addEventListener('click', function () { goTo(cur + 1); });
+    cf.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(cur - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(cur + 1); }
+      if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+      if (e.key === 'End') { e.preventDefault(); goTo(cards.length - 1); }
+    });
+    var startX = null, dragged = false;
+    cf.addEventListener('pointerdown', function (e) { startX = e.clientX; dragged = false; });
+    cf.addEventListener('pointermove', function (e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX, step = (cards[0].offsetWidth || 300) * 0.35;
+      if (Math.abs(dx) > step) { dragged = true; goTo(cur + (dx < 0 ? 1 : -1)); startX = e.clientX; }
+    });
+    window.addEventListener('pointerup', function () { startX = null; setTimeout(function () { dragged = false; }, 0); });
+    var wheelLock = false;
+    cf.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) < Math.abs(e.deltaY) || Math.abs(e.deltaX) < 8) return;
+      e.preventDefault();
+      if (wheelLock) return; wheelLock = true; setTimeout(function () { wheelLock = false; }, 260);
+      goTo(cur + (e.deltaX > 0 ? 1 : -1));
+    }, { passive: false });
+    window.addEventListener('resize', layout);
+    document.getElementById('tab-certificates').addEventListener('click', function () { setTimeout(layout, 0); });
+    window.addEventListener('popstate', function () { setTimeout(layout, 0); });
+    layout();
+  }
+
   if (lb) {
     document.getElementById('lb-close').addEventListener('click', function () { lb.close(); });
     lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
