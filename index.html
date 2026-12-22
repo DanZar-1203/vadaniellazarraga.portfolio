@@ -3,598 +3,658 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Daniella Zarraga | Executive and Social Media Virtual Assistant</title>
-<meta name="description" content="Daniella Zarraga is an Executive Virtual Assistant for busy executives and business owners: calendar and inbox management, operations, CRM and project coordination.">
+<title>Daniella Zarraga | Vibecoder: websites and apps built with AI</title>
+<meta name="description" content="Daniella Zarraga is a vibecoder from the Philippines who builds websites, online stores, booking sites and business web apps with AI coding tools like Claude Code.">
+<meta name="theme-color" content="#0B0A12">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Daniella Zarraga | Executive and Social Media Virtual Assistant">
-<meta property="og:description" content="Calendar and inbox management, operations, CRM, project coordination and social media support for busy executives and business owners.">
+<meta property="og:title" content="Daniella Zarraga | Vibecoder">
+<meta property="og:description" content="Websites, online stores and business web apps, built fast with AI coding tools.">
 <meta property="og:url" content="https://danzar-1203.github.io/vadaniellazarraga.portfolio/">
 <meta property="og:image" content="https://danzar-1203.github.io/vadaniellazarraga.portfolio/daniella.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%236B3FC7'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='26' font-weight='600' fill='white' text-anchor='middle'%3EDZ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237C4DFF'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EDZ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
 <style>
-/* Layout: sticky slim header, two-column hero (pitch left, portrait + live world clocks right),
-   then sections with the heading in a left rail and content on the right.
-   The world-clock panel is the one bold element; everything else stays quiet. */
+/* One-screen layout: header with tabs, one panel at a time, tools marquee at the bottom.
+   Brand: purple, black and white. Headings Playfair Display, text Montserrat, code bits JetBrains Mono. */
 :root {
-  --bg: #F8F6FD;
-  --surface: #FFFFFF;
-  --mist: #ECE6F8;
-  --ink: #1F1933;
-  --muted: #5F5879;
-  --line: #DCD4EE;
-  --brand: #6B3FC7;
-  --brand-ink: #FFFFFF;
-  --sun: #E8A93B;
-  --sun-ink: #2A1E00;
-  --f-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --f-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #16112A; --surface: #1F1838; --mist: #292046; --ink: #EFEBFA; --muted: #B0A8CB;
-    --line: #3B3160; --brand: #BCA5F5; --brand-ink: #16112A; --sun: #EDB84F; --sun-ink: #2A1E00;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #16112A; --surface: #1F1838; --mist: #292046; --ink: #EFEBFA; --muted: #B0A8CB;
-  --line: #3B3160; --brand: #BCA5F5; --brand-ink: #16112A; --sun: #EDB84F; --sun-ink: #2A1E00;
+  --bg: #0B0A12;
+  --bg-2: #13111D;
+  --card: #17142A;
+  --line: #2C2648;
+  --ink: #F6F4FF;
+  --muted: #A9A2C8;
+  --purple: #7C4DFF;
+  --purple-2: #A88BFF;
+  --purple-soft: rgba(124, 77, 255, 0.16);
+  --ok: #5EE6A8;
+  --f-display: 'Playfair Display', Georgia, serif;
+  --f-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --head-h: 72px;
+  --marquee-h: 58px;
+  --pad: clamp(16px, 3vw, 40px);
   color-scheme: dark;
 }
-
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html, body { height: 100%; margin: 0; }
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(124, 77, 255, 0.22), transparent 60%),
+    radial-gradient(40rem 30rem at -10% 110%, rgba(168, 139, 255, 0.12), transparent 60%),
+    var(--bg);
   color: var(--ink);
   font-family: var(--f-body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
-body::before {
-  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
-  z-index: 30; background: var(--bg);
-}
-h1, h2, h3 { font-family: var(--f-display); font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
 p { margin: 0; }
 a { color: inherit; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
-:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--purple-2); outline-offset: 3px; border-radius: 8px; }
 
-.wrap {
-  max-width: 1120px; margin-inline: auto;
-  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+/* App shell: fills the screen, no page scroll on desktop */
+.app {
+  height: 100vh; height: 100dvh; display: grid;
+  grid-template-rows: var(--head-h) minmax(0, 1fr) var(--marquee-h);
 }
 
-/* Header */
-.site-head {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-  background: var(--bg); border-bottom: 1px solid var(--line);
+/* Header and tabs */
+.top {
+  display: flex; align-items: center; gap: 1rem; padding-inline: var(--pad);
+  border-bottom: 1px solid var(--line); background: rgba(11, 10, 18, 0.72); backdrop-filter: blur(10px);
 }
-.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.75rem; }
-.brand-mark { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; font-family: var(--f-display); font-weight: 600; font-size: 1.125rem; }
-.brand-mark span.mono {
-  display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%;
-  background: var(--brand); color: var(--brand-ink); font-size: 0.9rem; letter-spacing: 0.02em;
+.brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; flex-shrink: 0; }
+.brand .logo {
+  width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--purple), #4B2BB8); font-family: var(--f-display); font-weight: 700; font-size: 15px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset, 0 6px 20px rgba(124, 77, 255, 0.35);
 }
-.nav { display: flex; align-items: center; gap: 1.5rem; font-size: 0.95rem; }
-.nav a { text-decoration: none; color: var(--muted); }
-.nav a:hover { color: var(--ink); }
-.nav .nav-cta {
-  color: var(--brand-ink); background: var(--brand); padding: 0.5rem 1rem; border-radius: 999px; font-weight: 600;
-}
-.nav .nav-cta:hover { color: var(--brand-ink); opacity: 0.9; }
-@media (max-width: 760px) { .nav a.nav-link { display: none; } }
+.brand b { display: block; font-weight: 700; font-size: 14px; }
+.brand small { display: block; font-family: var(--f-mono); font-size: 11px; color: var(--purple-2); }
 
-/* Buttons */
-.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.tabs {
+  margin-inline: auto; display: flex; gap: 4px; padding: 4px; border-radius: 999px;
+  background: var(--bg-2); border: 1px solid var(--line);
+}
+.tab {
+  appearance: none; border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 1rem; border-radius: 999px;
+  font: 600 13.5px/1 var(--f-body); transition: color .2s, background .2s;
+}
+.tab i { font-size: 18px; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--purple); color: #fff; box-shadow: 0 6px 18px rgba(124, 77, 255, 0.4); }
+.hire {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none;
+  padding: 0.6rem 1rem; border-radius: 999px; border: 1px solid var(--line); font-weight: 600; font-size: 13.5px;
+  background: var(--card);
+}
+.hire .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(94, 230, 168, 0.18); }
+
+/* Stage and panels */
+.stage { position: relative; min-height: 0; }
+.panel {
+  position: absolute; inset: 0; padding: clamp(16px, 3.2vh, 36px) var(--pad);
+  overflow: auto; scrollbar-width: thin;
+  animation: enter .45s cubic-bezier(.2, .8, .2, 1);
+}
+.panel:focus { outline: none; }
+.panel-inner { max-width: 1180px; min-height: 100%; margin-inline: auto; }
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--f-mono); font-size: 12.5px; color: var(--purple-2);
+  padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--purple-soft); border: 1px solid rgba(124, 77, 255, 0.35);
+}
+.panel-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(14px, 2.6vh, 26px); }
+.panel-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); margin-top: 0.6rem; }
+.panel-head p { color: var(--muted); max-width: 46ch; }
+
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.7rem 1.4rem;
-  border-radius: 999px; font: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer;
-  border: 2px solid var(--brand); background: var(--brand); color: var(--brand-ink);
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 46px; padding: 0.7rem 1.25rem; border-radius: 999px;
+  font: 600 14.5px/1 var(--f-body); text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  background: var(--purple); color: #fff; transition: transform .15s, box-shadow .2s, background .2s;
 }
-.btn:hover { opacity: 0.92; }
-.btn-ghost { background: transparent; color: var(--brand); }
-.btn-ghost:hover { background: var(--mist); opacity: 1; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(124, 77, 255, 0.4); }
+.btn i { font-size: 18px; }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn-ghost:hover { background: var(--card); box-shadow: none; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
-/* Hero */
-.hero { padding-block: clamp(2.5rem, 6vw, 5rem); }
-.hero .wrap { display: grid; gap: 2.5rem 3.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); } }
-.hero-title { font-size: clamp(2.4rem, 5.4vw, 4rem); max-width: 14ch; }
-.hero-role { font-family: var(--f-display); font-size: 1.25rem; margin-top: 1.5rem; color: var(--brand); font-weight: 500; }
-.hero-lede { margin-top: 0.75rem; max-width: 52ch; color: var(--muted); font-size: 1.15rem; }
-.hero .btn-row { margin-top: 2rem; }
-.hero-email { margin-top: 1rem; font-size: 0.95rem; color: var(--muted); }
-.hero-email b { color: var(--ink); font-weight: 600; user-select: all; }
+/* Home */
+.home { display: grid; gap: clamp(20px, 4vw, 56px); grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; }
+.home h1 { font-size: clamp(2.2rem, 5.2vw, 4.1rem); margin-top: 1rem; }
+.home h1 em { font-style: italic; background: linear-gradient(90deg, var(--purple-2), #fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.home .lede { margin-top: 1rem; color: var(--muted); font-size: 16.5px; max-width: 50ch; }
+.home .btn-row { margin-top: 1.5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.75rem; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--line); font-size: 13px; color: var(--muted);
+}
+.chip i { color: var(--purple-2); font-size: 16px; }
 
+.hero-card { position: relative; }
 .portrait {
-  position: relative; aspect-ratio: 1 / 1; max-width: 100%; overflow: hidden; border-radius: 18px;
-  background: var(--mist); display: grid; place-items: center;
+  border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 4.4;
+  max-height: calc(100vh - var(--head-h) - var(--marquee-h) - 80px);
+  border: 1px solid var(--line); background: var(--card); margin-left: auto; width: min(100%, 420px);
 }
-.portrait .initials { font-family: var(--f-display); font-weight: 500; font-size: clamp(4rem, 12vw, 6.5rem); color: var(--brand); letter-spacing: 0.02em; }
-.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
-
-.clocks {
-  margin-top: 1rem; background: var(--brand); color: var(--brand-ink); border-radius: 18px; padding: 1.25rem 1.25rem 1rem;
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+.term {
+  position: absolute; left: 0; bottom: 6%; width: min(86%, 360px);
+  background: rgba(19, 17, 29, 0.92); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); font-family: var(--f-mono); font-size: 12.5px; overflow: hidden;
 }
-.clocks h2 { font-size: 1.125rem; font-weight: 600; }
-.clocks .sub { font-size: 0.875rem; opacity: 0.82; margin-top: 0.25rem; }
-.clock-list { margin-top: 0.75rem; }
-.clock-list li {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; align-items: center;
-  padding-block: 0.6rem; border-top: 1px solid color-mix(in srgb, var(--brand-ink) 25%, transparent);
+.term-bar { display: flex; align-items: center; gap: 6px; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11.5px; }
+.term-bar span { width: 9px; height: 9px; border-radius: 50%; background: #3A335C; }
+.term-bar span:first-child { background: #FF6B8A; }
+.term-bar span:nth-child(2) { background: #FFC85C; }
+.term-bar span:nth-child(3) { background: var(--ok); }
+.term-bar b { margin-left: 0.5rem; font-weight: 400; }
+.term-body { padding: 0.8rem 0.9rem 0.9rem; min-height: 9.2em; }
+.term-body .line { white-space: pre-wrap; }
+.term-body .prompt { color: var(--purple-2); }
+.term-body .done { color: var(--ok); }
+.caret { display: inline-block; width: 7px; height: 1.05em; background: var(--purple-2); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Cards */
+.grid { display: grid; gap: clamp(10px, 1.6vw, 16px); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card {
+  position: relative; background: linear-gradient(180deg, var(--card), var(--bg-2)); border: 1px solid var(--line);
+  border-radius: 20px; padding: clamp(14px, 2.2vh, 22px); display: flex; flex-direction: column; gap: 0.6rem;
+  transition: border-color .2s, transform .2s;
 }
-.clock-list .place { font-weight: 600; line-height: 1.25; }
-.clock-list .place small { display: block; font-weight: 400; font-size: 0.8rem; opacity: 0.8; }
-.clock-list .time { font-family: var(--f-display); font-size: 1.5rem; font-variant-numeric: tabular-nums; text-align: right; line-height: 1.1; }
-.clock-list .time small { display: block; font-family: var(--f-body); font-size: 0.75rem; opacity: 0.8; }
-.pill { display: inline-block; margin-top: 0.25rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--sun); color: var(--sun-ink); font-size: 0.72rem; font-weight: 700; }
-.pill[hidden] { display: none; }
-
-/* Facts strip */
-.facts { border-block: 1px solid var(--line); }
-.facts ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-.facts li { padding: 1.25rem 1.25rem 1.25rem 0; }
-@media (min-width: 700px) { .facts li + li { padding-left: 1.5rem; border-left: 1px solid var(--line); } }
-.facts strong { display: block; font-family: var(--f-display); font-size: 1.9rem; font-weight: 600; color: var(--brand); line-height: 1.1; }
-.facts span { color: var(--muted); font-size: 0.95rem; }
-
-/* Sections */
-.section { padding-block: clamp(3rem, 7vw, 5.5rem); }
-.section + .section { border-top: 1px solid var(--line); }
-.section .wrap { display: grid; gap: 1.5rem 3.5rem; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 900px) { .section .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); } }
-.sec-head { align-self: start; }
-@media (min-width: 900px) { .sec-head { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 5.5rem); } }
-.sec-head h2 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); }
-.sec-head p { margin-top: 0.75rem; color: var(--muted); max-width: 32ch; }
-.sec-body { min-width: 0; }
-[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 5rem); }
-
-.prose { display: grid; gap: 1.1rem; max-width: 62ch; }
-.pull {
-  margin-top: 1.75rem; padding: 1.25rem 1.5rem; background: var(--mist); border-radius: 14px; max-width: 62ch;
-  font-family: var(--f-display); font-size: 1.3rem; line-height: 1.35; font-weight: 500;
+.card:hover { border-color: rgba(124, 77, 255, 0.6); transform: translateY(-2px); }
+.card-top { display: flex; align-items: center; gap: 0.75rem; }
+.icon {
+  width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; flex-shrink: 0;
+  background: var(--purple-soft); color: var(--purple-2); font-size: 24px; border: 1px solid rgba(124, 77, 255, 0.3);
 }
-.pull small { display: block; margin-bottom: 0.4rem; font-family: var(--f-body); font-size: 0.9rem; font-weight: 600; color: var(--brand); }
+.card h3 { font-size: 1.25rem; }
+.card .kind { font-size: 12.5px; color: var(--muted); }
+.card p.desc { color: var(--muted); font-size: 14px; }
+.badge {
+  margin-left: auto; align-self: start; font-family: var(--f-mono); font-size: 11px; padding: 0.25rem 0.55rem; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
+}
+.badge.live { color: var(--ok); border-color: rgba(94, 230, 168, 0.4); }
+.stack { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.stack li { font-family: var(--f-mono); font-size: 11.5px; padding: 0.2rem 0.5rem; border-radius: 7px; background: var(--bg); border: 1px solid var(--line); color: var(--purple-2); }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: auto; }
+.card-link { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 600; font-size: 13.5px; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.card-link:hover { color: var(--purple-2); }
+.stat { font-size: 13px; white-space: nowrap; }
+.stat b { color: var(--purple-2); }
 
 /* Services */
-.svc + .svc { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
-.svc h3 { font-size: 1.5rem; }
-.svc .lede { margin-top: 0.5rem; color: var(--muted); max-width: 60ch; }
-.svc-cols { display: grid; gap: 1.25rem 2rem; margin-top: 1.25rem; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 620px) { .svc-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.svc-cols h4 { margin: 0 0 0.5rem; font-size: 1rem; font-family: var(--f-body); font-weight: 700; color: var(--brand); }
-.ticks li { position: relative; padding-left: 1.4rem; padding-block: 0.2rem; }
-.ticks li::before {
-  content: ""; position: absolute; left: 0; top: 0.78em; width: 0.55rem; height: 0.55rem; border-radius: 2px; background: var(--brand);
+.svc .icon { width: 50px; height: 50px; font-size: 27px; }
+.svc ul { display: grid; gap: 0.3rem; font-size: 13.5px; color: var(--muted); }
+.svc li { display: flex; gap: 0.4rem; }
+.svc li i { color: var(--purple-2); margin-top: 3px; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: clamp(12px, 2vh, 18px); counter-reset: s; }
+.steps li {
+  counter-increment: s; display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 0.9rem; border-radius: 14px;
+  background: var(--bg-2); border: 1px dashed var(--line); font-weight: 600; font-size: 13.5px;
 }
-.tools { margin-top: 1.25rem; font-size: 0.98rem; }
-.tools b { font-weight: 700; }
+.steps li i { font-size: 20px; color: var(--purple-2); }
+.steps li::after { content: "0" counter(s); margin-left: auto; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.also { margin-top: clamp(10px, 1.6vh, 16px); font-size: 13.5px; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
+.also i { color: var(--purple-2); font-size: 18px; }
 
-/* Approach: a true sequence */
-.steps { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); counter-reset: s; }
-.steps li { counter-increment: s; padding-top: 0.75rem; border-top: 3px solid var(--brand); }
-.steps li::before { content: counter(s); display: block; font-family: var(--f-display); font-size: 1.75rem; color: var(--brand); font-weight: 600; line-height: 1.1; }
-.steps li span { display: block; margin-top: 0.25rem; font-weight: 600; line-height: 1.35; }
-
-/* Experience */
-.role { display: grid; gap: 0.5rem 2rem; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 620px) { .role { grid-template-columns: 9rem minmax(0, 1fr); } }
-.role + .role { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
-.role .when { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; padding-top: 0.35rem; }
-.role h3 { font-size: 1.4rem; }
-.role .org { color: var(--brand); font-weight: 600; margin-top: 0.2rem; }
-.role ul { margin-top: 1rem; }
-
-/* Skills */
-.skills { display: grid; margin: 0; }
-.skills > div { display: grid; gap: 0.15rem 2rem; padding-block: 0.95rem; border-top: 1px solid var(--line); grid-template-columns: minmax(0, 1fr); }
-.skills > div:last-child { border-bottom: 1px solid var(--line); }
-@media (min-width: 620px) { .skills > div { grid-template-columns: 11rem minmax(0, 1fr); } }
-.skills dt { font-weight: 700; color: var(--brand); }
-.skills dd { margin: 0; }
-
-/* Education */
-.edu-main h3 { font-size: 1.4rem; }
-.edu-main p { color: var(--muted); margin-top: 0.25rem; }
-.certs { margin-top: 2rem; }
-.certs h3, .meta-block h3 { font-size: 1.15rem; font-family: var(--f-body); font-weight: 700; color: var(--brand); margin-bottom: 0.5rem; }
-.certs li { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; border-top: 1px solid var(--line); }
-.certs li span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.meta-grid { display: grid; gap: 1.5rem 2rem; margin-top: 2rem; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 620px) { .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* About */
+.about { display: grid; gap: clamp(16px, 3vw, 40px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.about h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); margin-top: 0.6rem; }
+.about .bio { display: grid; gap: 0.8rem; color: var(--muted); margin-top: 1rem; max-width: 56ch; }
+.about .bio strong { color: var(--ink); font-weight: 600; }
+.timeline { display: grid; gap: 10px; }
+.timeline li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.8rem; align-items: center; padding: 0.9rem 1rem; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.timeline .icon { width: 40px; height: 40px; font-size: 21px; }
+.timeline b { display: block; font-size: 14.5px; }
+.timeline span { display: block; font-size: 13px; color: var(--muted); }
+.timeline .when { font-family: var(--f-mono); font-size: 11.5px; color: var(--purple-2); }
 
 /* Contact */
-.contact { background: var(--brand); color: var(--brand-ink); padding-block: clamp(3rem, 8vw, 6rem); }
-.contact h2 { font-size: clamp(2rem, 4.6vw, 3.25rem); max-width: 18ch; }
-.contact p.lead { margin-top: 1rem; max-width: 50ch; opacity: 0.92; font-size: 1.15rem; }
-.contact .addr { margin-top: 1.5rem; font-family: var(--f-display); font-size: clamp(1.25rem, 3.6vw, 1.9rem); overflow-wrap: anywhere; user-select: all; }
-.contact .btn-row { margin-top: 1.75rem; }
-.contact .btn { background: var(--brand-ink); color: var(--brand); border-color: var(--brand-ink); }
-.contact .btn-ghost { background: transparent; color: var(--brand-ink); border-color: var(--brand-ink); }
-.contact .btn-ghost:hover { background: color-mix(in srgb, var(--brand-ink) 14%, transparent); }
-.contact .where { margin-top: 1.5rem; font-size: 0.95rem; opacity: 0.85; }
-.copied { margin-top: 0.75rem; min-height: 1.5rem; font-size: 0.95rem; font-weight: 600; }
-.site-foot { padding-block: 1.75rem; color: var(--muted); font-size: 0.9rem; }
+.contact { display: grid; gap: clamp(16px, 3vw, 40px); grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; }
+.contact h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); margin-top: 0.8rem; }
+.contact .lede { margin-top: 0.9rem; color: var(--muted); font-size: 16px; max-width: 46ch; }
+.mail {
+  margin-top: 1.4rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+  font-family: var(--f-mono); font-size: clamp(15px, 1.8vw, 19px); padding: 0.8rem 1rem; border-radius: 14px;
+  background: var(--card); border: 1px solid var(--line); width: fit-content; max-width: 100%;
+}
+.mail > i { color: var(--purple-2); font-size: 22px; }
+.mail span { overflow-wrap: anywhere; user-select: all; }
+.mail button { appearance: none; border: 0; background: var(--purple-soft); color: var(--purple-2); border-radius: 9px; padding: 0.35rem 0.55rem; cursor: pointer; font: 600 12px var(--f-body); display: inline-flex; align-items: center; gap: 0.3rem; }
+.contact .btn-row { margin-top: 0.6rem; }
+.status { min-height: 1.4em; margin-top: 0.5rem; font-size: 13px; color: var(--ok); }
+.clocks { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.1rem 1.2rem; }
+.clocks h3 { font-size: 1.15rem; display: flex; align-items: center; gap: 0.5rem; }
+.clocks h3 i { color: var(--purple-2); }
+.clocks .sub { color: var(--muted); font-size: 13px; margin-top: 0.25rem; }
+.clock-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; border-top: 1px solid var(--line); }
+.clock-list li:first-child { margin-top: 0.6rem; }
+.clock-list .place { font-weight: 600; font-size: 14px; }
+.clock-list .place small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+.clock-list .time { font-family: var(--f-mono); font-size: 17px; text-align: right; }
+.clock-list .time small { display: block; font-size: 11px; color: var(--muted); }
+.pill { display: inline-block; margin-left: 0.4rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: rgba(94, 230, 168, 0.14); color: var(--ok); font-size: 10.5px; font-weight: 700; vertical-align: 1px; }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-img { max-width: 100%; }
-[hidden] { display: none !important; }
+/* Tools marquee */
+.marquee {
+  position: relative; overflow: hidden; border-top: 1px solid var(--line); background: var(--bg-2);
+  display: flex; align-items: center;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track { display: flex; width: max-content; animation: scroll 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee ul { display: flex; gap: 10px; padding-right: 10px; }
+.marquee li {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.85rem; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.marquee li i { font-size: 18px; color: var(--purple-2); }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+/* Smaller screens: tabs become an icon bar, panels may scroll inside */
+@media (max-width: 1100px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hire .txt { display: none; }
+}
+@media (max-width: 900px) {
+  :root { --head-h: 64px; }
+  .tab span { display: none; }
+  .tab { padding: 0.6rem 0.75rem; }
+  .home, .about, .contact { grid-template-columns: minmax(0, 1fr); }
+  .hero-card { order: -1; padding-bottom: 1.5rem; }
+  .portrait { width: 100%; max-width: 360px; margin-inline: auto; aspect-ratio: 1 / 1; }
+  .term { left: 50%; transform: translateX(-50%); bottom: 0; }
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel-head { flex-direction: column; align-items: start; }
+}
+@media (max-width: 560px) {
+  .brand > span:last-child { display: none; }
+  .hire { display: none; }
+  .tabs { margin-right: 0; }
+  .grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .card-foot { flex-wrap: wrap; }
+}
+@media (min-width: 901px) and (max-height: 720px) {
+  .card p.desc { font-size: 13px; }
+  .home h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none; }
+  .marquee-track { animation: none; }
+  .marquee ul[aria-hidden="true"] { display: none; }
+  .caret { animation: none; }
+}
 </style>
 </head>
 <body>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="#home" data-goto="home" aria-label="Daniella Zarraga, home">
+      <span class="logo" aria-hidden="true">DZ</span>
+      <span><b>Daniella Zarraga</b><small>&lt;vibecoder /&gt;</small></span>
+    </a>
 
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand-mark" href="#top" aria-label="Daniella Zarraga, back to top"><span class="mono" aria-hidden="true">DZ</span>Daniella Zarraga</a>
-    <nav class="nav" aria-label="Sections">
-      <a class="nav-link" href="#services">Services</a>
-      <a class="nav-link" href="#experience">Experience</a>
-      <a class="nav-link" href="#skills">Tools</a>
-      <a class="nav-cta" href="#contact">Let's work together</a>
+    <nav class="tabs" role="tablist" aria-label="Portfolio sections">
+      <button class="tab" type="button" role="tab" id="tab-home" aria-controls="home" aria-selected="true"><i class="ph-duotone ph-house" aria-hidden="true"></i><span>Home</span></button>
+      <button class="tab" type="button" role="tab" id="tab-projects" aria-controls="projects" aria-selected="false" tabindex="-1"><i class="ph-duotone ph-squares-four" aria-hidden="true"></i><span>Projects</span></button>
+      <button class="tab" type="button" role="tab" id="tab-services" aria-controls="services" aria-selected="false" tabindex="-1"><i class="ph-duotone ph-stack" aria-hidden="true"></i><span>Services</span></button>
+      <button class="tab" type="button" role="tab" id="tab-about" aria-controls="about" aria-selected="false" tabindex="-1"><i class="ph-duotone ph-user-circle" aria-hidden="true"></i><span>About</span></button>
+      <button class="tab" type="button" role="tab" id="tab-contact" aria-controls="contact" aria-selected="false" tabindex="-1"><i class="ph-duotone ph-paper-plane-tilt" aria-hidden="true"></i><span>Contact</span></button>
     </nav>
-  </div>
-</header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <h1 class="hero-title">Executive support that gives you your day back.</h1>
-        <p class="hero-role">Daniella Zarraga, Executive Virtual Assistant</p>
-        <p class="hero-lede">Administrative support, operations, and calendar and inbox management for busy executives and business owners who need to stay focused on what matters most.</p>
-        <div class="btn-row">
-          <a class="btn" href="mailto:vadaniellazarraga@gmail.com">Let's work together</a>
-          <a class="btn btn-ghost" href="https://www.canva.com/d/19lcXZaoOKSlzIU" target="_blank" rel="noopener">View my resume</a>
+    <a class="hire" href="#contact" data-goto="contact"><span class="dot" aria-hidden="true"></span><span class="txt">Open for projects</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+  </header>
+
+  <main class="stage">
+    <!-- HOME -->
+    <section class="panel" role="tabpanel" id="home" aria-labelledby="tab-home" tabindex="0">
+      <div class="panel-inner home">
+        <div>
+          <span class="eyebrow"><i class="ph ph-sparkle" aria-hidden="true"></i> Vibecoder · building with AI</span>
+          <h1>I turn your idea into a <em>working website or app</em>, fast.</h1>
+          <p class="lede">I'm Daniella, a vibecoder from the Philippines. I build online stores, booking sites and business web apps with AI coding tools like Claude Code, then get them ready for real customers.</p>
+          <div class="btn-row">
+            <button class="btn" type="button" data-goto="projects"><i class="ph ph-squares-four" aria-hidden="true"></i> See my projects</button>
+            <button class="btn btn-ghost" type="button" data-goto="contact"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i> Let's work together</button>
+          </div>
+          <div class="chips">
+            <span class="chip"><i class="ph-duotone ph-terminal-window" aria-hidden="true"></i> Claude Code</span>
+            <span class="chip"><i class="ph-duotone ph-atom" aria-hidden="true"></i> Next.js · React</span>
+            <span class="chip"><i class="ph-duotone ph-database" aria-hidden="true"></i> PostgreSQL</span>
+            <span class="chip"><i class="ph-duotone ph-globe" aria-hidden="true"></i> US · UK · AU hours</span>
+          </div>
         </div>
-        <p class="hero-email">Email: <b>vadaniellazarraga@gmail.com</b></p>
+        <div class="hero-card">
+          <div class="portrait"><img src="daniella.jpg" alt="Daniella Zarraga" width="900" height="1141" loading="eager"></div>
+          <div class="term" role="img" aria-label="A Claude Code prompt asking for an online store, with the features it built: products, stock and orders, GCash and Maya QR checkout, photo uploads and an installable app.">
+            <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><b>claude-code ~ budz-anime</b></div>
+            <div class="term-body" id="term" aria-hidden="true"></div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div>
-        <div class="portrait" role="img" aria-label="Portrait of Daniella Zarraga">
-          <span class="initials" aria-hidden="true">DZ</span>
-          <img src="daniella.jpg" alt="Daniella Zarraga" loading="eager" onerror="this.remove()">
+    <!-- PROJECTS -->
+    <section class="panel" role="tabpanel" id="projects" aria-labelledby="tab-projects" tabindex="0" hidden>
+      <div class="panel-inner">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow"><i class="ph ph-code" aria-hidden="true"></i> selected builds</span>
+            <h2>Things I've built</h2>
+          </div>
+          <p>Real projects for real shops and brands, built with AI and shipped with care.</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="card">
+            <div class="card-top">
+              <span class="icon"><i class="ph-duotone ph-storefront" aria-hidden="true"></i></span>
+              <div><h3>Budz Anime Collection</h3><p class="kind">Online store and inventory app</p></div>
+              <span class="badge">launching soon</span>
+            </div>
+            <p class="desc">A store for a family anime shop. The owner adds a product from a photo, name and price. Customers order online and pay by GCash or Maya QR, and the site installs on phones like an app.</p>
+            <div class="card-foot">
+              <ul class="stack"><li>Next.js</li><li>PostgreSQL</li><li>QR checkout</li><li>Installable app</li></ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="icon"><i class="ph-duotone ph-motorcycle" aria-hidden="true"></i></span>
+              <div><h3>Kuya Jet's</h3><p class="kind">Website and back office for a parts store</p></div>
+              <span class="badge">built 2026</span>
+            </div>
+            <p class="desc">A motorcycle and car parts shop in Bantayan, Cebu: a catalog with live stock, customer inquiries, stock in and out with history, sales records and staff accounts.</p>
+            <div class="card-foot">
+              <ul class="stack"><li>Next.js 16</li><li>TypeScript</li><li>PostgreSQL</li><li>Tailwind</li></ul>
+              <a class="card-link" href="https://github.com/teamdigitalgpb/kuyajets" target="_blank" rel="noopener">Code <i class="ph ph-github-logo" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="icon"><i class="ph-duotone ph-bed" aria-hidden="true"></i></span>
+              <div><h3>D' Econo-Space</h3><p class="kind">Guesthouse availability site</p></div>
+              <span class="badge live">live</span>
+            </div>
+            <p class="desc">A room availability calendar for a guesthouse in Cebu, so guests can see open dates before they message to book.</p>
+            <div class="card-foot">
+              <ul class="stack"><li>Booking calendar</li><li>Cloudflare Pages</li></ul>
+              <a class="card-link" href="https://d-econo-space-agus.pages.dev/availability" target="_blank" rel="noopener">Visit <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="icon"><i class="ph-duotone ph-cat" aria-hidden="true"></i></span>
+              <div><h3>KennyCat</h3><p class="kind">AI content system for a cat Shorts brand</p></div>
+              <span class="badge live">running</span>
+            </div>
+            <p class="desc">A 30-day Shorts series for a US audience, with AI-written SEO captions and 80 posts scheduled across YouTube, TikTok, Instagram and Facebook.</p>
+            <div class="card-foot">
+              <ul class="stack"><li>Claude</li><li>Metricool</li><li>4 platforms</li></ul>
+              <p class="stat"><b>4,170</b> YouTube views in 3 days</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="panel" role="tabpanel" id="services" aria-labelledby="tab-services" tabindex="0" hidden>
+      <div class="panel-inner">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow"><i class="ph ph-lightning" aria-hidden="true"></i> what I build for you</span>
+            <h2>Services</h2>
+          </div>
+          <p>Tell me the problem in plain words. I'll build the tool, and you'll review it at every step.</p>
+        </div>
+        <div class="grid grid-4">
+          <article class="card svc">
+            <span class="icon"><i class="ph-duotone ph-globe" aria-hidden="true"></i></span>
+            <h3>Websites</h3>
+            <ul><li><i class="ph ph-check" aria-hidden="true"></i>Portfolio and business sites</li><li><i class="ph ph-check" aria-hidden="true"></i>Landing pages</li><li><i class="ph ph-check" aria-hidden="true"></i>Fast on phones</li></ul>
+          </article>
+          <article class="card svc">
+            <span class="icon"><i class="ph-duotone ph-squares-four" aria-hidden="true"></i></span>
+            <h3>Business web apps</h3>
+            <ul><li><i class="ph ph-check" aria-hidden="true"></i>Inventory and stock</li><li><i class="ph ph-check" aria-hidden="true"></i>Bookings and calendars</li><li><i class="ph ph-check" aria-hidden="true"></i>Customer inquiries (CRM)</li></ul>
+          </article>
+          <article class="card svc">
+            <span class="icon"><i class="ph-duotone ph-shopping-bag" aria-hidden="true"></i></span>
+            <h3>Online stores</h3>
+            <ul><li><i class="ph ph-check" aria-hidden="true"></i>Product catalog</li><li><i class="ph ph-check" aria-hidden="true"></i>Orders and checkout</li><li><i class="ph ph-check" aria-hidden="true"></i>GCash and Maya QR payments</li></ul>
+          </article>
+          <article class="card svc">
+            <span class="icon"><i class="ph-duotone ph-robot" aria-hidden="true"></i></span>
+            <h3>AI automations</h3>
+            <ul><li><i class="ph ph-check" aria-hidden="true"></i>Content scheduling</li><li><i class="ph ph-check" aria-hidden="true"></i>AI captions and SEO</li><li><i class="ph ph-check" aria-hidden="true"></i>Workflow and admin tools</li></ul>
+          </article>
+        </div>
+        <ol class="steps" aria-label="How we work together">
+          <li><i class="ph-duotone ph-chat-circle-dots" aria-hidden="true"></i>Tell me your idea</li>
+          <li><i class="ph-duotone ph-magic-wand" aria-hidden="true"></i>I build it with AI</li>
+          <li><i class="ph-duotone ph-cursor-click" aria-hidden="true"></i>You test and review</li>
+          <li><i class="ph-duotone ph-rocket-launch" aria-hidden="true"></i>We launch it</li>
+        </ol>
+        <p class="also"><i class="ph-duotone ph-briefcase" aria-hidden="true"></i>Also available: social media management and executive virtual assistant support.</p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="panel" role="tabpanel" id="about" aria-labelledby="tab-about" tabindex="0" hidden>
+      <div class="panel-inner about">
+        <div>
+          <span class="eyebrow"><i class="ph ph-hand-waving" aria-hidden="true"></i> hi, I'm Daniella</span>
+          <h2>IT graduate, builder and your extra pair of hands.</h2>
+          <div class="bio">
+            <p>I studied <strong>Information Technology</strong> and spent three years helping clients as a <strong>virtual assistant, designer and social media manager</strong>.</p>
+            <p>Now I use AI coding tools to build what small businesses need: stores, booking sites and simple systems that save them time every week.</p>
+            <p>I work remotely from the Philippines, across <strong>US, UK and Australian</strong> time zones.</p>
+          </div>
+        </div>
+        <ul class="timeline">
+          <li><span class="icon"><i class="ph-duotone ph-terminal-window" aria-hidden="true"></i></span><div><span class="when">2026 to now</span><b>Vibecoder</b><span>Web apps, online stores and booking sites built with Claude Code</span></div></li>
+          <li><span class="icon"><i class="ph-duotone ph-briefcase" aria-hidden="true"></i></span><div><span class="when">Ongoing</span><b>Freelance virtual assistant and graphic designer</b><span>GoHighLevel CRM, Kajabi to WordPress moves, branding packages</span></div></li>
+          <li><span class="icon"><i class="ph-duotone ph-chart-line-up" aria-hidden="true"></i></span><div><span class="when">Jan to May 2026</span><b>Social media manager intern, Ocean Hives Business Solutions</b><span>Facebook and Instagram content, Canva and CapCut, analytics</span></div></li>
+          <li><span class="icon"><i class="ph-duotone ph-graduation-cap" aria-hidden="true"></i></span><div><span class="when">2022 to 2026</span><b>BS Information Technology</b><span>Cebu Technological University, Philippines</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="panel" role="tabpanel" id="contact" aria-labelledby="tab-contact" tabindex="0" hidden>
+      <div class="panel-inner contact">
+        <div>
+          <span class="eyebrow"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i> let's talk</span>
+          <h2>Have an idea? Let's build it.</h2>
+          <p class="lede">Send me a short message about your business and what you need. I'll reply with how I'd build it.</p>
+          <div class="mail"><i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i><span id="email-text">vadaniellazarraga@gmail.com</span><button type="button" id="copy-email"><i class="ph ph-copy" aria-hidden="true"></i>Copy</button></div>
+          <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+          <div class="btn-row">
+            <a class="btn" href="mailto:vadaniellazarraga@gmail.com"><i class="ph ph-envelope-simple" aria-hidden="true"></i> Email me</a>
+            <a class="btn btn-ghost" href="https://github.com/DanZar-1203" target="_blank" rel="noopener"><i class="ph ph-github-logo" aria-hidden="true"></i> GitHub</a>
+            <a class="btn btn-ghost" href="https://www.canva.com/d/19lcXZaoOKSlzIU" target="_blank" rel="noopener"><i class="ph ph-read-cv-logo" aria-hidden="true"></i> Resume</a>
+          </div>
         </div>
         <aside class="clocks" aria-labelledby="clock-title">
-          <h2 id="clock-title">I cover your time zone</h2>
-          <p class="sub">Full-time, flexible across US, UK and Australia. Current time in each region:</p>
+          <h3 id="clock-title"><i class="ph-duotone ph-clock" aria-hidden="true"></i> I work in your time zone</h3>
+          <p class="sub">Current time where my clients are:</p>
           <ul class="clock-list" id="clock-list">
-            <li><span class="place">Philippines<small>My home base</small></span><span class="time">--:--</span></li>
-            <li><span class="place">US Eastern<small>New York</small></span><span class="time">--:--</span></li>
-            <li><span class="place">US Pacific<small>Los Angeles</small></span><span class="time">--:--</span></li>
-            <li><span class="place">United Kingdom<small>London</small></span><span class="time">--:--</span></li>
-            <li><span class="place">Australia<small>Sydney</small></span><span class="time">--:--</span></li>
+            <li data-tz="Asia/Manila"><span class="place">Philippines<small>My home base</small></span><span class="time">--:--</span></li>
+            <li data-tz="America/New_York"><span class="place">US Eastern<small>New York</small></span><span class="time">--:--</span></li>
+            <li data-tz="America/Los_Angeles"><span class="place">US Pacific<small>Los Angeles</small></span><span class="time">--:--</span></li>
+            <li data-tz="Europe/London"><span class="place">United Kingdom<small>London</small></span><span class="time">--:--</span></li>
+            <li data-tz="Australia/Sydney"><span class="place">Australia<small>Sydney</small></span><span class="time">--:--</span></li>
           </ul>
         </aside>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <section class="facts" aria-label="At a glance">
-    <div class="wrap">
-      <ul>
-        <li><strong>3 years</strong><span>supporting clients with admin, executive and digital work</span></li>
-        <li><strong>4 time zones</strong><span>US East, US West, UK and Australia</span></li>
-        <li><strong>20+ graphics</strong><span>designed per project cycle in Canva</span></li>
-        <li><strong>7 trainings</strong><span>including NCIII bookkeeping and VA training</span></li>
+  <div class="marquee" role="region" aria-label="Tools I use">
+    <div class="marquee-track">
+      <ul id="tools">
+        <li><i class="ph-duotone ph-terminal-window" aria-hidden="true"></i>Claude Code</li>
+        <li><i class="ph-duotone ph-sparkle" aria-hidden="true"></i>Claude</li>
+        <li><i class="ph-duotone ph-github-logo" aria-hidden="true"></i>GitHub</li>
+        <li><i class="ph-duotone ph-atom" aria-hidden="true"></i>Next.js · React</li>
+        <li><i class="ph-duotone ph-file-ts" aria-hidden="true"></i>TypeScript</li>
+        <li><i class="ph-duotone ph-database" aria-hidden="true"></i>PostgreSQL</li>
+        <li><i class="ph-duotone ph-wind" aria-hidden="true"></i>Tailwind CSS</li>
+        <li><i class="ph-duotone ph-file-html" aria-hidden="true"></i>HTML and CSS</li>
+        <li><i class="ph-duotone ph-cloud" aria-hidden="true"></i>Cloudflare Pages</li>
+        <li><i class="ph-duotone ph-paint-brush" aria-hidden="true"></i>Canva</li>
+        <li><i class="ph-duotone ph-film-strip" aria-hidden="true"></i>CapCut</li>
+        <li><i class="ph-duotone ph-chart-line-up" aria-hidden="true"></i>Metricool</li>
+        <li><i class="ph-duotone ph-google-logo" aria-hidden="true"></i>Google Workspace</li>
+        <li><i class="ph-duotone ph-notion-logo" aria-hidden="true"></i>Notion</li>
+        <li><i class="ph-duotone ph-funnel" aria-hidden="true"></i>GoHighLevel</li>
+        <li><i class="ph-duotone ph-kanban" aria-hidden="true"></i>Trello</li>
+        <li><i class="ph-duotone ph-slack-logo" aria-hidden="true"></i>Slack</li>
+        <li><i class="ph-duotone ph-plugs-connected" aria-hidden="true"></i>Zapier</li>
       </ul>
     </div>
-  </section>
-
-  <section class="section" id="about">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Your reliable support behind the scenes</h2>
-      </div>
-      <div class="sec-body">
-        <div class="prose">
-          <p>I'm Daniella, a Virtual Assistant with three years of experience supporting clients with administrative, executive, operational, social media and digital tasks.</p>
-          <p>I help busy professionals stay organized by managing the details behind the scenes: calendars and inboxes, documents, research, task coordination and daily administrative workflows.</p>
-          <p>I'm organized, detail-oriented, adaptable and proactive. I don't only complete the task I'm given. I learn the workflow behind it, communicate clearly, follow through on deadlines and keep things moving.</p>
-          <p>My background in social media management, graphic design and digital platforms means I can support you when your business needs more than traditional admin help.</p>
-        </div>
-        <p class="pull"><small>My goal</small>Give you back time, reduce your administrative workload, and make your day-to-day operations easier to manage.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="services">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>What I can do for you</h2>
-        <p>Three areas where I take work off your plate.</p>
-      </div>
-      <div class="sec-body">
-        <article class="svc">
-          <h3>Executive and administrative support</h3>
-          <p class="lede">I help executives and business owners stay organized and on top of their daily responsibilities.</p>
-          <div class="svc-cols">
-            <ul class="ticks">
-              <li>Calendar management</li>
-              <li>Meeting scheduling and coordination</li>
-              <li>Email and inbox organization</li>
-              <li>Appointment management</li>
-              <li>Document and file organization</li>
-              <li>Data entry and database updates</li>
-            </ul>
-            <ul class="ticks">
-              <li>Online research</li>
-              <li>Reports and spreadsheet organization</li>
-              <li>Meeting preparation</li>
-              <li>Follow-ups and deadline tracking</li>
-              <li>Administrative record keeping</li>
-              <li>General virtual assistance</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="svc">
-          <h3>Calendar and inbox management</h3>
-          <p class="lede">Your time and attention are valuable. I handle the details around your schedule and communication so important tasks don't get overlooked.</p>
-          <div class="svc-cols">
-            <div>
-              <h4>Calendar support</h4>
-              <ul class="ticks">
-                <li>Schedule and coordinate meetings</li>
-                <li>Organize appointments</li>
-                <li>Check for scheduling conflicts</li>
-                <li>Coordinate across time zones</li>
-                <li>Maintain organized calendars</li>
-                <li>Track important deadlines and events</li>
-              </ul>
-            </div>
-            <div>
-              <h4>Inbox support</h4>
-              <ul class="ticks">
-                <li>Organize emails</li>
-                <li>Categorize and prioritize messages</li>
-                <li>Flag important communications</li>
-                <li>Draft professional responses</li>
-                <li>Track follow-ups</li>
-                <li>Keep the inbox manageable</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <article class="svc">
-          <h3>Operations and project coordination</h3>
-          <p class="lede">I keep tasks, deadlines, documents and workflows organized so your team always knows where things stand.</p>
-          <div class="svc-cols">
-            <ul class="ticks">
-              <li>Task tracking</li>
-              <li>Deadline monitoring</li>
-              <li>Project coordination</li>
-              <li>Team follow-ups</li>
-            </ul>
-            <ul class="ticks">
-              <li>Document and workflow organization</li>
-              <li>Creating task lists and updating project boards</li>
-              <li>Monitoring deliverables</li>
-              <li>Communicating task updates</li>
-            </ul>
-          </div>
-          <p class="tools"><b>Project management tools:</b> Trello, Asana, Pipefy</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="approach">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>How I keep work moving</h2>
-        <p>My approach is simple.</p>
-      </div>
-      <div class="sec-body">
-        <ol class="steps">
-          <li><span>Know what needs to be done</span></li>
-          <li><span>Know who is responsible</span></li>
-          <li><span>Know when it's due</span></li>
-          <li><span>Follow up</span></li>
-          <li><span>Keep everything organized</span></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="experience">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Experience</h2>
-        <p>Hands-on work with business owners and international clients.</p>
-      </div>
-      <div class="sec-body">
-        <article class="role">
-          <p class="when">Ongoing</p>
-          <div>
-            <h3>Freelance Virtual Assistant and Graphic Designer</h3>
-            <p class="org">Self-employed, international and local clients</p>
-            <ul class="ticks">
-              <li>Manage CRM records, lead pipelines and client databases in GoHighLevel, keeping information accurate for day-to-day operations.</li>
-              <li>Support workflow automation, follow-up sequences and client communications in GoHighLevel to cut repetitive admin work.</li>
-              <li>Handle inbox management, calendar scheduling, data entry, file organization and document management in Google Workspace.</li>
-              <li>Migrate course content from Kajabi to WordPress for international clients, moving courses, pages and media while keeping content intact.</li>
-              <li>Create personal branding packages with logo systems, social media templates and brand guideline documents.</li>
-              <li>Design 20+ social media graphics and marketing materials per project cycle in Canva to support client branding and content calendars.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="role">
-          <p class="when">Jan 2026 to May 2026</p>
-          <div>
-            <h3>Social Media Manager (Intern)</h3>
-            <p class="org">Ocean Hives Business Solutions</p>
-            <ul class="ticks">
-              <li>Created and scheduled Facebook and Instagram content, keeping a steady posting rhythm and consistent brand voice across client accounts.</li>
-              <li>Built branded graphics and visual assets in Canva and CapCut for a consistent social media presence.</li>
-              <li>Tracked engagement metrics and analytics reports, then adjusted content based on performance.</li>
-              <li>Worked with the marketing team to align social media deliverables with campaign goals and client objectives.</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="skills">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Tools and strengths</h2>
-        <p>The software I work in every day.</p>
-      </div>
-      <div class="sec-body">
-        <dl class="skills">
-          <div><dt>Productivity and admin</dt><dd>Google Workspace (Docs, Sheets, Slides, Drive, Calendar), Trello, Notion (basic)</dd></div>
-          <div><dt>CRM and marketing</dt><dd>GoHighLevel, Kajabi, WordPress, Mailchimp (basic)</dd></div>
-          <div><dt>Communication</dt><dd>Zoom, Google Meet, Slack, Loom, WhatsApp</dd></div>
-          <div><dt>AI and automation</dt><dd>ChatGPT, Grammarly, Zapier (basic)</dd></div>
-          <div><dt>Design and content</dt><dd>Canva, CapCut, Adobe Express</dd></div>
-          <div><dt>Project management</dt><dd>Trello, Asana, Pipefy, Google Workspace</dd></div>
-          <div><dt>Core strengths</dt><dd>Inbox and calendar management, CRM and pipeline management, lead tracking and follow-up, client communication, research and reporting, records organization, social media and content scheduling</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="education">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Education and training</h2>
-      </div>
-      <div class="sec-body">
-        <div class="edu-main">
-          <h3>Bachelor of Science in Information Technology</h3>
-          <p>Cebu Technological University, Philippines, 2022 to 2026</p>
-        </div>
-        <div class="certs">
-          <h3>Certifications and training</h3>
-          <ul>
-            <li><span>Certified Bookkeeper (NCIII), Online Bookkeeping Made Easy</span><span>2022</span></li>
-            <li><span>Virtual Assistant 101</span><span>2022</span></li>
-            <li><span>Keyword Research and SEO Fundamentals</span><span>2022</span></li>
-            <li><span>Facebook Ads Marketing</span><span>2021</span></li>
-            <li><span>Marketing Services</span><span>2020</span></li>
-            <li><span>Social Media Management</span><span>2026</span></li>
-            <li><span>Graphic Design (continuous professional training)</span><span>2022 to 2026</span></li>
-          </ul>
-        </div>
-        <div class="meta-grid">
-          <div class="meta-block">
-            <h3>Languages</h3>
-            <p>English, proficient in writing and speaking<br>Filipino, native</p>
-          </div>
-          <div class="meta-block">
-            <h3>Availability</h3>
-            <p>Full-time and remote, flexible across US (EST and PST), UK (GMT) and Australia (AEST) time zones.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <h2>Let's work together</h2>
-      <p class="lead">Tell me what is taking up your week. I'll show you how I can take it off your plate.</p>
-      <p class="addr" id="email-text">vadaniellazarraga@gmail.com</p>
-      <div class="btn-row">
-        <a class="btn" href="mailto:vadaniellazarraga@gmail.com">Email me</a>
-        <button class="btn btn-ghost" type="button" id="copy-email">Copy email address</button>
-        <a class="btn btn-ghost" href="https://www.canva.com/d/19lcXZaoOKSlzIU" target="_blank" rel="noopener">View my resume</a>
-      </div>
-      <p class="copied" id="copy-status" role="status" aria-live="polite"></p>
-      <p class="where">Based in the Philippines. Working with clients in the US, UK and Australia.</p>
-    </div>
-  </section>
-</main>
-
-<footer class="site-foot">
-  <div class="wrap">Daniella Zarraga, Executive Virtual Assistant</div>
-</footer>
+  </div>
+</div>
 
 <script>
 (function () {
-  var zones = [
-    { tz: 'Asia/Manila' },
-    { tz: 'America/New_York' },
-    { tz: 'America/Los_Angeles' },
-    { tz: 'Europe/London' },
-    { tz: 'Australia/Sydney' }
-  ];
-  var items = document.querySelectorAll('#clock-list li');
+  /* Tabs: one panel open at a time, kept in the address (#projects) so Back works */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var ids = tabs.map(function (t) { return t.getAttribute('aria-controls'); });
 
-  function parts(date, tz) {
-    var f = new Intl.DateTimeFormat('en-US', {
-      timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true, weekday: 'short', hourCycle: 'h12'
+  function show(id, focusTab) {
+    if (ids.indexOf(id) === -1) id = 'home';
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && focusTab) t.focus();
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
-    var out = {};
-    f.formatToParts(date).forEach(function (p) { out[p.type] = p.value; });
-    var h24 = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: '2-digit', hour12: false }).format(date), 10) % 24;
-    out.h24 = h24;
-    return out;
+    document.getElementById(id).scrollTop = 0;
+  }
+  function go(id, focusTab) {
+    if (location.hash.slice(1) !== id) history.pushState(null, '', '#' + id);
+    show(id, focusTab);
   }
 
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { go(t.getAttribute('aria-controls')); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') n = 0;
+      if (e.key === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); go(tabs[n].getAttribute('aria-controls'), true); }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); go(el.getAttribute('data-goto')); });
+  });
+  window.addEventListener('popstate', function () { show(location.hash.slice(1) || 'home'); });
+  show(location.hash.slice(1) || 'home');
+
+  /* Tools marquee: a second copy of the list makes the loop seamless */
+  var list = document.getElementById('tools');
+  var copy = list.cloneNode(true);
+  copy.removeAttribute('id');
+  copy.setAttribute('aria-hidden', 'true');
+  list.parentNode.appendChild(copy);
+
+  /* Terminal typing on the home panel */
+  var term = document.getElementById('term');
+  var lines = [
+    { t: 'claude "build an online store for my uncle\'s anime shop"', c: 'prompt', p: '> ' },
+    { t: 'products, stock and orders', c: 'done', p: '\u2713 ' },
+    { t: 'GCash and Maya QR checkout', c: 'done', p: '\u2713 ' },
+    { t: 'owner adds items from a photo', c: 'done', p: '\u2713 ' },
+    { t: 'installs on phones like an app', c: 'done', p: '\u2713 ' }
+  ];
+  function render(upto, chars) {
+    term.innerHTML = '';
+    lines.forEach(function (l, i) {
+      if (i > upto) return;
+      var d = document.createElement('div');
+      d.className = 'line ' + l.c;
+      d.textContent = l.p + (i === upto ? l.t.slice(0, chars) : l.t);
+      term.appendChild(d);
+    });
+    var caret = document.createElement('span');
+    caret.className = 'caret';
+    term.lastChild.appendChild(caret);
+  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { render(lines.length - 1, Infinity); }
+  else {
+    var li = 0, ch = 0;
+    (function step() {
+      render(li, ch);
+      if (ch < lines[li].t.length) { ch += li === 0 ? 1 : 3; setTimeout(step, li === 0 ? 32 : 18); }
+      else if (li < lines.length - 1) { li++; ch = 0; setTimeout(step, li === 1 ? 450 : 260); }
+      else { setTimeout(function () { li = 0; ch = 0; step(); }, 4200); }
+    })();
+  }
+
+  /* World clocks on the contact panel */
+  var clocks = document.querySelectorAll('#clock-list li');
   function tick() {
     var now = new Date();
-    zones.forEach(function (z, i) {
-      var li = items[i];
-      if (!li) return;
-      var p = parts(now, z.tz);
-      var timeEl = li.querySelector('.time');
-      timeEl.innerHTML = '';
-      timeEl.appendChild(document.createTextNode(p.hour + ':' + p.minute + ' ' + p.dayPeriod));
-      var small = document.createElement('small');
-      small.textContent = p.weekday;
-      timeEl.appendChild(small);
-
-      var open = p.weekday !== 'Sat' && p.weekday !== 'Sun' && p.h24 >= 9 && p.h24 < 17;
-      var pill = li.querySelector('.pill');
-      if (open && !pill) {
-        pill = document.createElement('span');
-        pill.className = 'pill';
-        pill.textContent = 'Business hours';
-        li.querySelector('.place').appendChild(document.createElement('br'));
-        li.querySelector('.place').appendChild(pill);
-      } else if (!open && pill) {
-        var br = pill.previousSibling;
-        pill.remove();
-        if (br && br.nodeName === 'BR') br.remove();
-      }
+    Array.prototype.forEach.call(clocks, function (li) {
+      var tz = li.getAttribute('data-tz');
+      var time = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(now);
+      var day = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short' }).format(now);
+      var h = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: '2-digit', hourCycle: 'h23' }).format(now), 10);
+      var open = day !== 'Sat' && day !== 'Sun' && h >= 9 && h < 17;
+      var el = li.querySelector('.time');
+      el.textContent = time;
+      var s = document.createElement('small');
+      s.textContent = day;
+      el.appendChild(s);
+      var place = li.querySelector('.place');
+      var pill = place.querySelector('.pill');
+      if (open && !pill) { pill = document.createElement('span'); pill.className = 'pill'; pill.textContent = 'open'; place.insertBefore(pill, place.querySelector('small')); }
+      if (!open && pill) pill.remove();
     });
   }
   try { tick(); setInterval(tick, 30000); } catch (e) {}
 
+  /* Copy email */
   var btn = document.getElementById('copy-email');
   var status = document.getElementById('copy-status');
   var addr = document.getElementById('email-text');
   btn.addEventListener('click', function () {
     var text = addr.textContent.trim();
-    function selectText() {
-      var r = document.createRange();
-      r.selectNodeContents(addr);
-      var s = window.getSelection();
-      s.removeAllRanges();
-      s.addRange(r);
-      status.textContent = 'Address selected. Press copy on your keyboard.';
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(addr);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      status.textContent = 'Address selected. Press Ctrl+C to copy.';
     }
-    try {
-      navigator.clipboard.writeText(text).then(function () {
-        status.textContent = 'Email address copied.';
-      }, selectText);
-    } catch (e) { selectText(); }
+    try { navigator.clipboard.writeText(text).then(function () { status.textContent = 'Email address copied.'; }, fallback); }
+    catch (e) { fallback(); }
   });
 })();
 </script>
-
 </body>
 </html>
