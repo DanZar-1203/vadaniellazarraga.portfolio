@@ -244,6 +244,22 @@ img { max-width: 100%; display: block; }
 .shot.video { cursor: default; aspect-ratio: 16 / 9; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, rgba(124, 77, 255, 0.45), var(--bg) 70%); }
 .shot.video video { position: absolute; top: 0; left: 50%; transform: translateX(-50%); height: 100%; width: auto; aspect-ratio: 9 / 16; object-fit: cover; display: block; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
 .shot { overflow: hidden; }
+.shot.video.wide video { left: 0; transform: none; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: left top; box-shadow: none; }
+.projects-grid .card.project .desc { font-size: 13.5px; }
+.projects-grid .card.project { position: relative; }
+.projects-grid .card-top > .icon { display: none; }
+.projects-grid .card-top .badge { position: absolute; top: 8px; left: 8px; margin: 0; background: rgba(11, 10, 18, 0.8); backdrop-filter: blur(4px); }
+.projects-grid .card-top .badge.live { background: var(--purple); }
+.projects-grid .card-top h3 { font-size: 1.2rem; }
+.projects-grid .card-foot { flex-wrap: wrap; }
+.projects-grid .stat { white-space: normal; }
+.setup { margin-top: 1.1rem; padding: 0.9rem 1rem; border-radius: 16px; background: var(--card); border: 1px solid var(--line); max-width: 520px; }
+.setup h3 { display: flex; align-items: center; gap: 0.5rem; font: 600 14px var(--f-body); }
+.setup h3 i { color: var(--purple-2); font-size: 20px; }
+.setup ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; margin-top: 0.6rem; }
+.setup li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem; align-items: start; font-size: 13px; color: var(--muted); }
+.setup li i { color: var(--purple-2); font-size: 17px; margin-top: 1px; }
+.setup li b { display: block; color: var(--ink); font-weight: 600; font-size: 12px; font-family: var(--f-mono); }
 .shot-note { position: absolute; left: 8px; bottom: 8px; font: 600 11px var(--f-mono); padding: 0.2rem 0.5rem; border-radius: 999px; background: rgba(11, 10, 18, 0.8); color: var(--white); }
 .shot > i { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(11, 10, 18, 0.75); color: var(--white); font-size: 16px; opacity: 0; transition: opacity .2s; }
 .shot:hover > i, .shot:focus-visible > i { opacity: 1; }
@@ -469,7 +485,7 @@ img { max-width: 100%; display: block; }
           </div>
           <p>Real projects for real shops and brands, built with AI and shipped with care.</p>
         </div>
-        <div class="grid grid-3">
+        <div class="grid grid-4 projects-grid">
           <article class="card project">
             <button class="shot scroll" type="button" data-src="previews/budz-anime-collection-full.jpg" data-title="Budz Anime Collection" data-tall><img src="previews/budz-anime-collection-full.jpg" alt="Preview of the Budz Anime Collection home page, scrolling from top to bottom" loading="lazy" width="900" height="2860"><span class="shot-note">Home page, sample data</span><i class="ph ph-arrows-out" aria-hidden="true"></i></button>
             <div class="card-top">
@@ -508,6 +524,19 @@ img { max-width: 100%; display: block; }
             <div class="card-foot">
               <ul class="stack"><li>Claude</li><li>Metricool</li></ul>
               <p class="stat"><b>4,170</b> YouTube views in 3 days</p>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="shot video wide"><video src="previews/ghl-form-automation.mp4" poster="previews/ghl-form-automation-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="The GoHighLevel workflow builder: a form submission sends an internal notification with the lead's details, then a confirmation email to the lead"></video><span class="shot-note">GHL workflow builder</span></div>
+            <div class="card-top">
+              <span class="icon"><i class="ph-duotone ph-flow-arrow" aria-hidden="true"></i></span>
+              <div><h3>GHL form automation</h3><p class="kind">Lead capture workflow in GoHighLevel</p></div>
+              <span class="badge">automation</span>
+            </div>
+            <p class="desc">When a lead fills in the inquiry form, the team gets their details right away and the lead gets a thank-you email with next steps.</p>
+            <div class="card-foot">
+              <ul class="stack"><li>GoHighLevel</li><li>Workflows</li><li>Email</li></ul>
             </div>
           </article>
         </div>
@@ -623,6 +652,15 @@ img { max-width: 100%; display: block; }
             <a class="btn" href="mailto:vadaniellazarraga@gmail.com"><i class="ph ph-envelope-simple" aria-hidden="true"></i> Email me</a>
             <a class="btn btn-ghost" href="https://github.com/DanZar-1203" target="_blank" rel="noopener"><i class="ph ph-github-logo" aria-hidden="true"></i> GitHub</a>
             <a class="btn btn-ghost" href="resume.pdf" data-resume><i class="ph ph-file-pdf" aria-hidden="true"></i> Resume (PDF)</a>
+          </div>
+          <div class="setup">
+            <h3><i class="ph-duotone ph-laptop" aria-hidden="true"></i> My work setup</h3>
+            <ul>
+              <li><i class="ph ph-laptop" aria-hidden="true"></i><span><b>Laptop</b>Acer Aspire AV15-51</span></li>
+              <li><i class="ph ph-cpu" aria-hidden="true"></i><span><b>Processor</b>Intel Core i5-1155G7, 11th gen, 2.5 GHz</span></li>
+              <li><i class="ph ph-memory" aria-hidden="true"></i><span><b>Memory</b>8 GB RAM</span></li>
+              <li><i class="ph ph-windows-logo" aria-hidden="true"></i><span><b>System</b>Windows, 64-bit</span></li>
+            </ul>
           </div>
         </div>
         <aside class="clocks" aria-labelledby="clock-title">
