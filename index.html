@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daniella Zarraga | Vibecoder: websites and apps built with AI</title>
-<meta name="description" content="Daniella Zarraga is a vibecoder from the Philippines who builds websites, online stores, booking sites and business web apps with AI coding tools like Claude Code.">
+<meta name="description" content="Daniella Zarraga is a vibecoder from the Philippines who builds websites, online stores and business web apps with AI coding tools like Claude Code.">
 <meta name="theme-color" content="#0B0A12">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Daniella Zarraga | Vibecoder">
@@ -98,7 +98,9 @@ img { max-width: 100%; display: block; }
   padding: 0.6rem 1rem; border-radius: 999px; border: 1px solid var(--line); font-weight: 600; font-size: 13.5px;
   background: var(--card);
 }
-.hire .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--purple-2); box-shadow: 0 0 0 4px var(--purple-soft); }
+.hire { background: var(--purple); border-color: var(--purple); color: var(--white); }
+.hire i { font-size: 18px; }
+.hire:hover { box-shadow: 0 8px 22px rgba(124, 77, 255, 0.4); }
 
 /* Stage and panels */
 .stage { position: relative; min-height: 0; }
@@ -156,10 +158,8 @@ img { max-width: 100%; display: block; }
   will-change: transform;
 }
 /* Hover zoom: 2.2x, and the zoom point follows the pointer (set in the script) */
-@media (hover: hover) and (pointer: fine) {
-  .portrait { cursor: zoom-in; }
-  .portrait.zoom img { transform: scale(2.2); }
-}
+.portrait.can-zoom { cursor: zoom-in; }
+.portrait.zoom img { transform: scale(2.2); }
 .term {
   position: absolute; left: 0; bottom: 6%; width: min(86%, 360px);
   background: rgba(19, 17, 29, 0.92); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 16px;
@@ -182,7 +182,9 @@ img { max-width: 100%; display: block; }
 /* Cards */
 .grid { display: grid; gap: clamp(10px, 1.6vw, 16px); }
 .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .card {
   position: relative; background: linear-gradient(180deg, var(--card), var(--bg-2)); border: 1px solid var(--line);
   border-radius: 20px; padding: clamp(14px, 2.2vh, 22px); display: flex; flex-direction: column; gap: 0.6rem;
@@ -224,6 +226,52 @@ img { max-width: 100%; display: block; }
 .steps li::after { content: "0" counter(s); margin-left: auto; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
 .also { margin-top: clamp(10px, 1.6vh, 16px); font-size: 13.5px; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
 .also i { color: var(--purple-2); font-size: 18px; }
+
+/* Project previews */
+.card.project { padding: 0; overflow: hidden; gap: 0; }
+.card.project > :not(.shot) { margin-inline: clamp(14px, 1.8vw, 18px); }
+.card.project .card-top { margin-top: 0.9rem; }
+.card.project .desc { margin-top: 0.5rem; }
+.card.project .card-foot { margin-top: auto; padding-top: 0.7rem; margin-bottom: 0.9rem; }
+.shot { appearance: none; border: 0; padding: 0; margin: 0; cursor: zoom-in; position: relative; display: block; width: 100%; background: var(--bg); border-bottom: 1px solid var(--line); }
+.shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.shot:hover img { transform: scale(1.04); }
+.shot { overflow: hidden; }
+.shot-note { position: absolute; left: 8px; bottom: 8px; font: 600 11px var(--f-mono); padding: 0.2rem 0.5rem; border-radius: 999px; background: rgba(11, 10, 18, 0.8); color: var(--white); }
+.shot > i { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(11, 10, 18, 0.75); color: var(--white); font-size: 16px; opacity: 0; transition: opacity .2s; }
+.shot:hover > i, .shot:focus-visible > i { opacity: 1; }
+@media (min-width: 901px) and (max-height: 760px) { .shot img { aspect-ratio: 16 / 7.5; } }
+
+/* Certificates */
+.certs-head { align-items: center; margin-bottom: clamp(12px, 2vh, 18px); }
+.certs-head > div { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+.certs-head h2 { margin-top: 0; }
+.quote-tile { display: flex; }
+.quote {
+  margin: 0; width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; padding: 1rem 1.1rem; border-radius: 16px;
+  background: linear-gradient(160deg, var(--purple), #3A1F96); border: 1px solid var(--purple); color: rgba(255, 255, 255, 0.88); font-size: 12.5px; line-height: 1.45;
+}
+.quote i { font-size: 24px; color: var(--white); }
+.quote strong { color: var(--white); font-weight: 600; }
+.cert-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 14px); }
+.cert {
+  appearance: none; width: 100%; text-align: left; cursor: zoom-in; position: relative; display: flex; flex-direction: column;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: var(--ink); font: inherit; padding: 0;
+  transition: border-color .2s, transform .2s;
+}
+.cert:hover { border-color: rgba(124, 77, 255, 0.6); transform: translateY(-2px); }
+.cert img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--white); }
+.cert-txt { display: grid; gap: 0.05rem; padding: 0.5rem 0.75rem 0.6rem; }
+.cert-txt b { font-size: 13.5px; line-height: 1.3; }
+.cert-txt span { font-size: 12px; color: var(--muted); }
+.cert-txt .when { font-family: var(--f-mono); font-size: 11px; color: var(--purple-2); }
+.cert > i { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(11, 10, 18, 0.75); color: var(--white); font-size: 16px; opacity: 0; transition: opacity .2s; }
+.cert:hover > i, .cert:focus-visible > i { opacity: 1; }
+.lightbox { border: 1px solid var(--line); border-radius: 18px; padding: 12px; background: var(--bg-2); color: var(--ink); max-width: min(1100px, 94vw); width: 100%; }
+.lightbox::backdrop { background: rgba(11, 10, 18, 0.85); backdrop-filter: blur(4px); }
+.lightbox img { width: 100%; max-height: 78vh; object-fit: contain; border-radius: 10px; background: var(--white); }
+.lightbox p { margin-top: 0.6rem; font-weight: 600; text-align: center; }
+.lb-close { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer; background: var(--purple); color: var(--white); font-size: 18px; display: grid; place-items: center; }
 
 /* About */
 .about { display: grid; gap: clamp(16px, 3vw, 40px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
@@ -282,7 +330,8 @@ img { max-width: 100%; display: block; }
 
 /* Smaller screens: tabs become an icon bar, panels may scroll inside */
 @media (max-width: 1100px) {
-  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-4, .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cert-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hire .txt { display: none; }
 }
 @media (max-width: 900px) {
@@ -293,15 +342,19 @@ img { max-width: 100%; display: block; }
   .hero-card { order: -1; padding-bottom: 1.5rem; }
   .portrait { width: 100%; max-width: 360px; margin-inline: auto; aspect-ratio: 1 / 1; }
   .term { left: 50%; transform: translateX(-50%); bottom: 0; }
-  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .grid-4, .grid-5, .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .certs-head { align-items: start; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .panel-head { flex-direction: column; align-items: start; }
 }
 @media (max-width: 560px) {
-  .brand > span:last-child { display: none; }
-  .hire { display: none; }
+  .brand { display: none; }
+  .tabs { margin-left: 0; }
+  .tab { padding: 0.55rem 0.6rem; }
+  .hire { padding: 0.55rem 0.7rem; }
   .tabs { margin-right: 0; }
-  .grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .grid-4, .grid-5 { grid-template-columns: minmax(0, 1fr); }
   .card-foot { flex-wrap: wrap; }
 }
 @media (min-width: 901px) and (max-height: 720px) {
@@ -328,11 +381,12 @@ img { max-width: 100%; display: block; }
       <button class="tab" type="button" role="tab" id="tab-home" aria-controls="home" aria-selected="true"><i class="ph-duotone ph-house" aria-hidden="true"></i><span>Home</span></button>
       <button class="tab" type="button" role="tab" id="tab-projects" aria-controls="projects" aria-selected="false" tabindex="-1"><i class="ph-duotone ph-squares-four" aria-hidden="true"></i><span>Projects</span></button>
       <button class="tab" type="button" role="tab" id="tab-services" aria-controls="services" aria-selected="false" tabindex="-1"><i class="ph-duotone ph-stack" aria-hidden="true"></i><span>Services</span></button>
+      <button class="tab" type="button" role="tab" id="tab-certificates" aria-controls="certificates" aria-selected="false" tabindex="-1"><i class="ph-duotone ph-certificate" aria-hidden="true"></i><span>Certificates</span></button>
       <button class="tab" type="button" role="tab" id="tab-about" aria-controls="about" aria-selected="false" tabindex="-1"><i class="ph-duotone ph-user-circle" aria-hidden="true"></i><span>About</span></button>
       <button class="tab" type="button" role="tab" id="tab-contact" aria-controls="contact" aria-selected="false" tabindex="-1"><i class="ph-duotone ph-paper-plane-tilt" aria-hidden="true"></i><span>Contact</span></button>
     </nav>
 
-    <a class="hire" href="#contact" data-goto="contact"><span class="dot" aria-hidden="true"></span><span class="txt">Open for projects</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+    <a class="hire" href="resume.pdf" target="_blank" rel="noopener"><i class="ph-duotone ph-file-pdf" aria-hidden="true"></i><span class="txt">Resume</span></a>
   </header>
 
   <main class="stage">
@@ -342,7 +396,7 @@ img { max-width: 100%; display: block; }
         <div>
           <span class="eyebrow"><i class="ph ph-sparkle" aria-hidden="true"></i> Vibecoder · building with AI</span>
           <h1>I turn your idea into a <em>working website or app</em>, fast.</h1>
-          <p class="lede">I'm Daniella, a vibecoder from the Philippines. I build online stores, booking sites and business web apps with AI coding tools like Claude Code, then get them ready for real customers.</p>
+          <p class="lede">I'm Daniella, a vibecoder from the Philippines. I build online stores, business websites and web apps with AI coding tools like Claude Code, then get them ready for real customers.</p>
           <div class="btn-row">
             <button class="btn" type="button" data-goto="projects"><i class="ph ph-squares-four" aria-hidden="true"></i> See my projects</button>
             <button class="btn btn-ghost" type="button" data-goto="contact"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i> Let's work together</button>
@@ -374,54 +428,44 @@ img { max-width: 100%; display: block; }
           </div>
           <p>Real projects for real shops and brands, built with AI and shipped with care.</p>
         </div>
-        <div class="grid grid-2">
-          <article class="card">
+        <div class="grid grid-3">
+          <article class="card project">
+            <button class="shot" type="button" data-src="previews/budz-anime-collection.jpg" data-title="Budz Anime Collection"><img src="previews/budz-anime-collection.jpg" alt="Preview of Budz Anime Collection" loading="lazy" width="1200" height="675"><span class="shot-note">Home page, sample data</span><i class="ph ph-arrows-out" aria-hidden="true"></i></button>
             <div class="card-top">
               <span class="icon"><i class="ph-duotone ph-storefront" aria-hidden="true"></i></span>
               <div><h3>Budz Anime Collection</h3><p class="kind">Online store and inventory app</p></div>
               <span class="badge">launching soon</span>
             </div>
-            <p class="desc">A store for a family anime shop. The owner adds a product from a photo, name and price. Customers order online and pay by GCash or Maya QR, and the site installs on phones like an app.</p>
+            <p class="desc">A store for a family anime shop. The owner adds products from a photo, and customers order and pay by GCash or Maya QR.</p>
             <div class="card-foot">
-              <ul class="stack"><li>Next.js</li><li>PostgreSQL</li><li>QR checkout</li><li>Installable app</li></ul>
+              <ul class="stack"><li>Next.js</li><li>PostgreSQL</li><li>QR checkout</li></ul>
             </div>
           </article>
 
-          <article class="card">
+          <article class="card project">
+            <button class="shot" type="button" data-src="previews/kuya-jets.jpg" data-title="Kuya Jet's"><img src="previews/kuya-jets.jpg" alt="Preview of Kuya Jet's" loading="lazy" width="1200" height="675"><span class="shot-note">Home page</span><i class="ph ph-arrows-out" aria-hidden="true"></i></button>
             <div class="card-top">
               <span class="icon"><i class="ph-duotone ph-motorcycle" aria-hidden="true"></i></span>
               <div><h3>Kuya Jet's</h3><p class="kind">Website and back office for a parts store</p></div>
               <span class="badge">built 2026</span>
             </div>
-            <p class="desc">A motorcycle and car parts shop in Bantayan, Cebu: a catalog with live stock, customer inquiries, stock in and out with history, sales records and staff accounts.</p>
+            <p class="desc">A parts shop in Bantayan, Cebu: catalog with live stock, inquiries, stock history, sales and staff accounts.</p>
             <div class="card-foot">
-              <ul class="stack"><li>Next.js 16</li><li>TypeScript</li><li>PostgreSQL</li><li>Tailwind</li></ul>
+              <ul class="stack"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li></ul>
               <a class="card-link" href="https://github.com/teamdigitalgpb/kuyajets" target="_blank" rel="noopener">Code <i class="ph ph-github-logo" aria-hidden="true"></i></a>
             </div>
           </article>
 
-          <article class="card">
-            <div class="card-top">
-              <span class="icon"><i class="ph-duotone ph-bed" aria-hidden="true"></i></span>
-              <div><h3>D' Econo-Space</h3><p class="kind">Guesthouse availability site</p></div>
-              <span class="badge live">live</span>
-            </div>
-            <p class="desc">A room availability calendar for a guesthouse in Cebu, so guests can see open dates before they message to book.</p>
-            <div class="card-foot">
-              <ul class="stack"><li>Booking calendar</li><li>Cloudflare Pages</li></ul>
-              <a class="card-link" href="https://d-econo-space-agus.pages.dev/availability" target="_blank" rel="noopener">Visit <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-            </div>
-          </article>
-
-          <article class="card">
+          <article class="card project">
+            <button class="shot" type="button" data-src="previews/kennycat.jpg" data-title="KennyCat"><img src="previews/kennycat.jpg" alt="Preview of KennyCat" loading="lazy" width="1200" height="675"><span class="shot-note">Frames from a Short</span><i class="ph ph-arrows-out" aria-hidden="true"></i></button>
             <div class="card-top">
               <span class="icon"><i class="ph-duotone ph-cat" aria-hidden="true"></i></span>
               <div><h3>KennyCat</h3><p class="kind">AI content system for a cat Shorts brand</p></div>
               <span class="badge live">running</span>
             </div>
-            <p class="desc">A 30-day Shorts series for a US audience, with AI-written SEO captions and 80 posts scheduled across YouTube, TikTok, Instagram and Facebook.</p>
+            <p class="desc">A 30-day Shorts series for a US audience: AI-written SEO captions and 80 posts scheduled on 4 platforms.</p>
             <div class="card-foot">
-              <ul class="stack"><li>Claude</li><li>Metricool</li><li>4 platforms</li></ul>
+              <ul class="stack"><li>Claude</li><li>Metricool</li></ul>
               <p class="stat"><b>4,170</b> YouTube views in 3 days</p>
             </div>
           </article>
@@ -439,7 +483,7 @@ img { max-width: 100%; display: block; }
           </div>
           <p>Tell me the problem in plain words. I'll build the tool, and you'll review it at every step.</p>
         </div>
-        <div class="grid grid-4">
+        <div class="grid grid-5">
           <article class="card svc">
             <span class="icon"><i class="ph-duotone ph-globe" aria-hidden="true"></i></span>
             <h3>Websites</h3>
@@ -456,6 +500,11 @@ img { max-width: 100%; display: block; }
             <ul><li><i class="ph ph-check" aria-hidden="true"></i>Product catalog</li><li><i class="ph ph-check" aria-hidden="true"></i>Orders and checkout</li><li><i class="ph ph-check" aria-hidden="true"></i>GCash and Maya QR payments</li></ul>
           </article>
           <article class="card svc">
+            <span class="icon"><i class="ph-duotone ph-megaphone" aria-hidden="true"></i></span>
+            <h3>Social media management</h3>
+            <ul><li><i class="ph ph-check" aria-hidden="true"></i>Content plans and captions</li><li><i class="ph ph-check" aria-hidden="true"></i>Branded graphics and Reels</li><li><i class="ph ph-check" aria-hidden="true"></i>Scheduling and analytics</li></ul>
+          </article>
+          <article class="card svc">
             <span class="icon"><i class="ph-duotone ph-robot" aria-hidden="true"></i></span>
             <h3>AI automations</h3>
             <ul><li><i class="ph ph-check" aria-hidden="true"></i>Content scheduling</li><li><i class="ph ph-check" aria-hidden="true"></i>AI captions and SEO</li><li><i class="ph ph-check" aria-hidden="true"></i>Workflow and admin tools</li></ul>
@@ -467,7 +516,29 @@ img { max-width: 100%; display: block; }
           <li><i class="ph-duotone ph-cursor-click" aria-hidden="true"></i>You test and review</li>
           <li><i class="ph-duotone ph-rocket-launch" aria-hidden="true"></i>We launch it</li>
         </ol>
-        <p class="also"><i class="ph-duotone ph-briefcase" aria-hidden="true"></i>Also available: social media management and executive virtual assistant support.</p>
+        <p class="also"><i class="ph-duotone ph-briefcase" aria-hidden="true"></i>Also available: executive virtual assistant support, from inbox and calendar to CRM in GoHighLevel.</p>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section class="panel" role="tabpanel" id="certificates" aria-labelledby="tab-certificates" tabindex="0" hidden>
+      <div class="panel-inner">
+        <div class="panel-head certs-head">
+          <div>
+            <span class="eyebrow"><i class="ph ph-seal-check" aria-hidden="true"></i> always learning</span>
+            <h2>Certificates</h2>
+          </div>
+        </div>
+        <ul class="cert-grid">
+          <li class="quote-tile"><blockquote class="quote"><i class="ph-duotone ph-quotes" aria-hidden="true"></i><p>Before I fell in love with building websites, I fell in love with learning. Knowledge is the best investment, so I trained in bookkeeping, customer service, e-commerce and entrepreneurship, and social media management, and I'm now upskilling in GoHighLevel and as an AI Specialist. <strong>My experience is still growing, but my learning has no limits.</strong></p></blockquote></li>
+          <li><button class="cert" type="button" data-src="certificates/bookkeeping-quickbooks.jpg" data-title="Online Bookkeeping Made Easy"><img src="certificates/bookkeeping-quickbooks.jpg" alt="Certificate: Online Bookkeeping Made Easy" loading="lazy" width="1400" height="900"><span class="cert-txt"><b>Online Bookkeeping Made Easy</b><span>Bookkeeping and QuickBooks Online</span><span class="when">Jun 2023</span></span><i class="ph ph-arrows-out" aria-hidden="true"></i></button></li>
+          <li><button class="cert" type="button" data-src="certificates/keyword-research-surge.jpg" data-title="Social Media Series 1: Keyword Research"><img src="certificates/keyword-research-surge.jpg" alt="Certificate: Social Media Series 1: Keyword Research" loading="lazy" width="1400" height="900"><span class="cert-txt"><b>Social Media Series 1: Keyword Research</b><span>Surge Marketplace</span><span class="when">Mar 2022</span></span><i class="ph ph-arrows-out" aria-hidden="true"></i></button></li>
+          <li><button class="cert" type="button" data-src="certificates/data-analytics-excel.jpg" data-title="Data Analytics with Excel for Beginners"><img src="certificates/data-analytics-excel.jpg" alt="Certificate: Data Analytics with Excel for Beginners" loading="lazy" width="1400" height="900"><span class="cert-txt"><b>Data Analytics with Excel for Beginners</b><span>Refocus Digital Academy</span></span><i class="ph ph-arrows-out" aria-hidden="true"></i></button></li>
+          <li><button class="cert" type="button" data-src="certificates/ecommerce-entrepreneurship.jpg" data-title="e-Commerce and Entrepreneurship"><img src="certificates/ecommerce-entrepreneurship.jpg" alt="Certificate: e-Commerce and Entrepreneurship" loading="lazy" width="1400" height="900"><span class="cert-txt"><b>e-Commerce and Entrepreneurship</b><span>KnowledgeShare Online Tutorials</span><span class="when">Aug 2021</span></span><i class="ph ph-arrows-out" aria-hidden="true"></i></button></li>
+          <li><button class="cert" type="button" data-src="certificates/general-virtual-assistant.jpg" data-title="General Virtual Assistant"><img src="certificates/general-virtual-assistant.jpg" alt="Certificate: General Virtual Assistant" loading="lazy" width="1400" height="900"><span class="cert-txt"><b>General Virtual Assistant</b><span>KnowledgeShare Online Tutorials</span><span class="when">Aug 2021</span></span><i class="ph ph-arrows-out" aria-hidden="true"></i></button></li>
+          <li><button class="cert" type="button" data-src="certificates/customer-service.jpg" data-title="Customer Service"><img src="certificates/customer-service.jpg" alt="Certificate: Customer Service" loading="lazy" width="1400" height="900"><span class="cert-txt"><b>Customer Service</b><span>KnowledgeShare Online Tutorials</span><span class="when">Aug 2021</span></span><i class="ph ph-arrows-out" aria-hidden="true"></i></button></li>
+          <li><button class="cert" type="button" data-src="certificates/call-center.jpg" data-title="Call Center Jobs"><img src="certificates/call-center.jpg" alt="Certificate: Call Center Jobs" loading="lazy" width="1400" height="900"><span class="cert-txt"><b>Call Center Jobs</b><span>KnowledgeShare Online Tutorials</span><span class="when">Aug 2021</span></span><i class="ph ph-arrows-out" aria-hidden="true"></i></button></li>
+        </ul>
       </div>
     </section>
 
@@ -478,15 +549,16 @@ img { max-width: 100%; display: block; }
           <span class="eyebrow"><i class="ph ph-hand-waving" aria-hidden="true"></i> hi, I'm Daniella</span>
           <h2>IT graduate, builder and your extra pair of hands.</h2>
           <div class="bio">
-            <p>I studied <strong>Information Technology</strong> and spent three years helping clients as a <strong>virtual assistant, designer and social media manager</strong>.</p>
-            <p>Now I use AI coding tools to build what small businesses need: stores, booking sites and simple systems that save them time every week.</p>
+            <p>I studied <strong>Information Technology</strong> and have 4+ years of experience helping business owners as a <strong>virtual assistant, designer and social media manager</strong>.</p>
+            <p>Now I use AI coding tools to build what small businesses need: online stores, websites and simple systems that save them time every week.</p>
             <p>I work remotely from the Philippines, across <strong>US, UK and Australian</strong> time zones.</p>
           </div>
         </div>
         <ul class="timeline">
-          <li><span class="icon"><i class="ph-duotone ph-terminal-window" aria-hidden="true"></i></span><div><span class="when">2026 to now</span><b>Vibecoder</b><span>Web apps, online stores and booking sites built with Claude Code</span></div></li>
-          <li><span class="icon"><i class="ph-duotone ph-briefcase" aria-hidden="true"></i></span><div><span class="when">Ongoing</span><b>Freelance virtual assistant and graphic designer</b><span>GoHighLevel CRM, Kajabi to WordPress moves, branding packages</span></div></li>
-          <li><span class="icon"><i class="ph-duotone ph-chart-line-up" aria-hidden="true"></i></span><div><span class="when">Jan to May 2026</span><b>Social media manager intern, Ocean Hives Business Solutions</b><span>Facebook and Instagram content, Canva and CapCut, analytics</span></div></li>
+          <li><span class="icon"><i class="ph-duotone ph-terminal-window" aria-hidden="true"></i></span><div><span class="when">2026 to now</span><b>Vibecoder</b><span>Web apps, online stores and business websites built with Claude Code</span></div></li>
+          <li><span class="icon"><i class="ph-duotone ph-megaphone" aria-hidden="true"></i></span><div><span class="when">Sep to Oct 2026</span><b>Social media manager, Mack Maids (part-time)</b><span>Lead-focused content plans and posts that build brand awareness</span></div></li>
+          <li><span class="icon"><i class="ph-duotone ph-chart-line-up" aria-hidden="true"></i></span><div><span class="when">Jan to May 2026</span><b>Social media manager intern, Ocean Hive Business Solutions</b><span>Facebook and Instagram content, Canva and CapCut, analytics</span></div></li>
+          <li><span class="icon"><i class="ph-duotone ph-briefcase" aria-hidden="true"></i></span><div><span class="when">Jun 2022 to now</span><b>Executive virtual assistant (freelance)</b><span>Inbox, calendar, GoHighLevel CRM and automations, Kajabi to WordPress moves</span></div></li>
           <li><span class="icon"><i class="ph-duotone ph-graduation-cap" aria-hidden="true"></i></span><div><span class="when">2022 to 2026</span><b>BS Information Technology</b><span>Cebu Technological University, Philippines</span></div></li>
         </ul>
       </div>
@@ -504,7 +576,7 @@ img { max-width: 100%; display: block; }
           <div class="btn-row">
             <a class="btn" href="mailto:vadaniellazarraga@gmail.com"><i class="ph ph-envelope-simple" aria-hidden="true"></i> Email me</a>
             <a class="btn btn-ghost" href="https://github.com/DanZar-1203" target="_blank" rel="noopener"><i class="ph ph-github-logo" aria-hidden="true"></i> GitHub</a>
-            <a class="btn btn-ghost" href="https://www.canva.com/d/19lcXZaoOKSlzIU" target="_blank" rel="noopener"><i class="ph ph-read-cv-logo" aria-hidden="true"></i> Resume</a>
+            <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener"><i class="ph ph-file-pdf" aria-hidden="true"></i> Resume (PDF)</a>
           </div>
         </div>
         <aside class="clocks" aria-labelledby="clock-title">
@@ -533,10 +605,10 @@ img { max-width: 100%; display: block; }
         <li><i class="ph-duotone ph-database" aria-hidden="true"></i>PostgreSQL</li>
         <li><i class="ph-duotone ph-wind" aria-hidden="true"></i>Tailwind CSS</li>
         <li><i class="ph-duotone ph-file-html" aria-hidden="true"></i>HTML and CSS</li>
-        <li><i class="ph-duotone ph-cloud" aria-hidden="true"></i>Cloudflare Pages</li>
         <li><i class="ph-duotone ph-paint-brush" aria-hidden="true"></i>Canva</li>
         <li><i class="ph-duotone ph-film-strip" aria-hidden="true"></i>CapCut</li>
         <li><i class="ph-duotone ph-chart-line-up" aria-hidden="true"></i>Metricool</li>
+        <li><i class="ph-duotone ph-meta-logo" aria-hidden="true"></i>Meta Business Suite</li>
         <li><i class="ph-duotone ph-google-logo" aria-hidden="true"></i>Google Workspace</li>
         <li><i class="ph-duotone ph-notion-logo" aria-hidden="true"></i>Notion</li>
         <li><i class="ph-duotone ph-funnel" aria-hidden="true"></i>GoHighLevel</li>
@@ -547,6 +619,12 @@ img { max-width: 100%; display: block; }
     </div>
   </div>
 </div>
+
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <button class="lb-close" type="button" id="lb-close" aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button>
+  <img id="lb-img" alt="">
+  <p id="lb-title"></p>
+</dialog>
 
 <script>
 (function () {
@@ -638,9 +716,30 @@ img { max-width: 100%; display: block; }
       portrait.style.setProperty('--zx', x + '%');
       portrait.style.setProperty('--zy', y + '%');
     };
+    portrait.classList.add('can-zoom');
     portrait.addEventListener('pointerenter', function (e) { aim(e); portrait.classList.add('zoom'); });
     portrait.addEventListener('pointermove', aim);
     portrait.addEventListener('pointerleave', function () { portrait.classList.remove('zoom'); });
+  }
+
+  /* Certificate viewer */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbTitle = document.getElementById('lb-title');
+  Array.prototype.forEach.call(document.querySelectorAll('.cert, .shot'), function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-title');
+      var src = b.getAttribute('data-src');
+      if (!lb || typeof lb.showModal !== 'function') { window.open(src, '_blank'); return; }
+      lbImg.src = src;
+      lbImg.alt = (b.classList.contains('shot') ? 'Preview of ' : 'Certificate: ') + t;
+      lbTitle.textContent = t;
+      lb.showModal();
+    });
+  });
+  if (lb) {
+    document.getElementById('lb-close').addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
   }
 
   /* World clocks on the contact panel */
