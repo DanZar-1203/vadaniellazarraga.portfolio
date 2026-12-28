@@ -256,6 +256,13 @@ img { max-width: 100%; display: block; }
 .projects-grid .card-top h3 { font-size: 1.2rem; }
 .projects-grid .card-foot { flex-wrap: wrap; }
 .projects-grid .stat { white-space: normal; }
+/* Five projects on desktop: two large cards, then three */
+@media (min-width: 901px) {
+  .grid.projects-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .projects-grid .project { grid-column: span 2; }
+  .projects-grid .project:nth-child(-n+2) { grid-column: span 3; }
+  .projects-grid .project:nth-child(-n+2) .shot img { aspect-ratio: 16 / 7; }
+}
 .setup { margin-top: 1.1rem; padding: 0.9rem 1rem; border-radius: 16px; background: var(--card); border: 1px solid var(--line); max-width: 640px; }
 .setup h3 { display: flex; align-items: center; gap: 0.5rem; font: 600 14px var(--f-body); }
 .setup h3 i { color: var(--purple-2); font-size: 20px; }
@@ -490,6 +497,19 @@ img { max-width: 100%; display: block; }
           <p>Real projects for real shops and brands, built with AI and shipped with care.</p>
         </div>
         <div class="grid grid-4 projects-grid">
+          <article class="card project">
+            <button class="shot scroll" type="button" data-src="previews/aabot-ba-full.jpg" data-title="Aabot Ba?" data-tall><img src="previews/aabot-ba-full.jpg" alt="Preview of the Aabot Ba? money app: a jeepney whose passengers are the days until payday, then the purchase check, accounts and bills screens" loading="lazy" width="900" height="1586"><span class="shot-note">App screens, sample data</span><i class="ph ph-arrows-out" aria-hidden="true"></i></button>
+            <div class="card-top">
+              <span class="icon"><i class="ph-duotone ph-jeep" aria-hidden="true"></i></span>
+              <div><h3>Aabot Ba?</h3><p class="kind">Money app for phones and tablets</p></div>
+              <span class="badge">in testing</span>
+            </div>
+            <p class="desc">Will your money reach payday? Every day is a jeepney passenger, and overspending makes them fall off. Tracks e-wallets, bills and utang in English, Tagalog and Bisaya.</p>
+            <div class="card-foot">
+              <ul class="stack"><li>JavaScript</li><li>Android</li><li>Works offline</li></ul>
+            </div>
+          </article>
+
           <article class="card project">
             <button class="shot scroll" type="button" data-src="previews/budz-anime-collection-full.jpg" data-title="Budz Anime Collection" data-tall><img src="previews/budz-anime-collection-full.jpg" alt="Preview of the Budz Anime Collection home page, scrolling from top to bottom" loading="lazy" width="900" height="2860"><span class="shot-note">Home page, sample data</span><i class="ph ph-arrows-out" aria-hidden="true"></i></button>
             <div class="card-top">
