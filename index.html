@@ -256,13 +256,26 @@ img { max-width: 100%; display: block; }
 .projects-grid .card-top h3 { font-size: 1.2rem; }
 .projects-grid .card-foot { flex-wrap: wrap; }
 .projects-grid .stat { white-space: normal; }
-/* Five projects on desktop: two large cards, then three */
+/* Desktop: two large cards, then rows of three. A filter shows equal cards. */
 @media (min-width: 901px) {
   .grid.projects-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .projects-grid .project { grid-column: span 2; }
-  .projects-grid .project:nth-child(-n+2) { grid-column: span 3; }
-  .projects-grid .project:nth-child(-n+2) .shot img { aspect-ratio: 16 / 7; }
+  .projects-grid:not(.filtered) .project:nth-child(-n+2) { grid-column: span 3; }
+  .projects-grid:not(.filtered) .project:nth-child(-n+2) .shot img { aspect-ratio: 16 / 7; }
 }
+.projects-grid .project[hidden] { display: none; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: clamp(12px, 2vh, 18px); }
+.filter {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.8rem; border-radius: 999px; cursor: pointer;
+  background: var(--card); border: 1px solid var(--line); color: var(--muted); font: 600 13px var(--f-body);
+  transition: background .2s, color .2s, border-color .2s;
+}
+.filter i { font-size: 16px; color: var(--purple-2); }
+.filter .count { font-size: 11px; opacity: 0.8; }
+.filter:hover { color: var(--ink); border-color: rgba(124, 77, 255, 0.5); }
+.filter[aria-pressed="true"] { background: var(--purple); border-color: var(--purple); color: var(--white); }
+.filter[aria-pressed="true"] i { color: var(--white); }
+.filter:focus-visible { outline: 2px solid var(--purple-2); outline-offset: 2px; }
 .setup { margin-top: 1.1rem; padding: 0.9rem 1rem; border-radius: 16px; background: var(--card); border: 1px solid var(--line); max-width: 640px; }
 .setup h3 { display: flex; align-items: center; gap: 0.5rem; font: 600 14px var(--f-body); }
 .setup h3 i { color: var(--purple-2); font-size: 20px; }
@@ -494,10 +507,16 @@ img { max-width: 100%; display: block; }
             <span class="eyebrow"><i class="ph ph-code" aria-hidden="true"></i> selected builds</span>
             <h2>Things I've built</h2>
           </div>
-          <p>Real projects for real shops and brands, built with AI and shipped with care.</p>
+          <p>Apps, websites and AI agents for real shops, brands and my own work, built with AI and shipped with care.</p>
         </div>
-        <div class="grid grid-4 projects-grid">
-          <article class="card project">
+        <div class="filters" role="group" aria-label="Show projects by type">
+          <button type="button" class="filter" data-filter="all" aria-pressed="true"><i class="ph ph-squares-four" aria-hidden="true"></i> All <span class="count mono"></span></button>
+          <button type="button" class="filter" data-filter="app" aria-pressed="false"><i class="ph ph-device-mobile" aria-hidden="true"></i> Apps <span class="count mono"></span></button>
+          <button type="button" class="filter" data-filter="web" aria-pressed="false"><i class="ph ph-browser" aria-hidden="true"></i> Websites <span class="count mono"></span></button>
+          <button type="button" class="filter" data-filter="ai" aria-pressed="false"><i class="ph ph-robot" aria-hidden="true"></i> AI agents &amp; automation <span class="count mono"></span></button>
+        </div>
+        <div class="grid grid-4 projects-grid" id="projects-grid">
+          <article class="card project" data-kind="app">
             <button class="shot scroll" type="button" data-src="previews/aabot-ba-full.jpg" data-title="Aabot Ba?" data-tall><img src="previews/aabot-ba-full.jpg" alt="Preview of the Aabot Ba? money app: a jeepney whose passengers are the days until payday, then the purchase check, accounts and bills screens" loading="lazy" width="900" height="1586"><span class="shot-note">App screens, sample data</span><i class="ph ph-arrows-out" aria-hidden="true"></i></button>
             <div class="card-top">
               <span class="icon"><i class="ph-duotone ph-jeep" aria-hidden="true"></i></span>
@@ -511,7 +530,7 @@ img { max-width: 100%; display: block; }
             </div>
           </article>
 
-          <article class="card project">
+          <article class="card project" data-kind="web app">
             <button class="shot scroll" type="button" data-src="previews/budz-anime-collection-full.jpg" data-title="Budz Anime Collection" data-tall><img src="previews/budz-anime-collection-full.jpg" alt="Preview of the Budz Anime Collection home page, scrolling from top to bottom" loading="lazy" width="900" height="2860"><span class="shot-note">Home page, sample data</span><i class="ph ph-arrows-out" aria-hidden="true"></i></button>
             <div class="card-top">
               <span class="icon"><i class="ph-duotone ph-storefront" aria-hidden="true"></i></span>
@@ -524,7 +543,7 @@ img { max-width: 100%; display: block; }
             </div>
           </article>
 
-          <article class="card project">
+          <article class="card project" data-kind="web">
             <button class="shot scroll" type="button" data-src="previews/kuya-jets-full.jpg" data-title="Kuya Jet's" data-tall><img src="previews/kuya-jets-full.jpg" alt="Preview of the Kuya Jet's home page, scrolling from top to bottom" loading="lazy" width="900" height="3196"><span class="shot-note">Home page</span><i class="ph ph-arrows-out" aria-hidden="true"></i></button>
             <div class="card-top">
               <span class="icon"><i class="ph-duotone ph-motorcycle" aria-hidden="true"></i></span>
@@ -538,7 +557,47 @@ img { max-width: 100%; display: block; }
             </div>
           </article>
 
-          <article class="card project">
+          <article class="card project" data-kind="ai">
+            <button class="shot" type="button" data-src="previews/ai-agent-office.jpg" data-title="AI agent office"><img src="previews/ai-agent-office.jpg" alt="The AI agent office: a 3D office where seven robot agents sit at desks, with a form to send the team a carousel, video or graphic" loading="lazy" width="1280" height="720"><span class="shot-note">3D office</span><i class="ph ph-arrows-out" aria-hidden="true"></i></button>
+            <div class="card-top">
+              <span class="icon"><i class="ph-duotone ph-robot" aria-hidden="true"></i></span>
+              <div><h3>AI agent office</h3><p class="kind">A team of AI agents for social media content</p></div>
+              <span class="badge live">live</span>
+            </div>
+            <p class="desc">Seven agents in a 3D office take a video, carousel or graphic request, write the hook, caption and hashtags, check quality, make Canva designs, schedule drafts in Metricool and report back.</p>
+            <div class="card-foot">
+              <ul class="stack"><li>Claude</li><li>Three.js</li><li>Metricool</li><li>Canva</li></ul>
+              <a class="card-link" href="https://claude.ai/artifact/1U6xoM28MtAHh6LoAaY4yu" target="_blank" rel="noopener">Open it <i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="card project" data-kind="ai web">
+            <button class="shot" type="button" data-src="previews/jobmatch.jpg" data-title="JobMatch"><img src="previews/jobmatch.jpg" alt="JobMatch: paste a job post on the left; the match, cover letter, resume and video script appear on the right" loading="lazy" width="1280" height="720"><span class="shot-note">New job screen</span><i class="ph ph-arrows-out" aria-hidden="true"></i></button>
+            <div class="card-top">
+              <span class="icon"><i class="ph-duotone ph-briefcase" aria-hidden="true"></i></span>
+              <div><h3>JobMatch</h3><p class="kind">AI-powered job application site</p></div>
+              <span class="badge">AI agent</span>
+            </div>
+            <p class="desc">Paste a job post and it scores the match, answers the application questions, and writes a cover letter, an ATS resume and an intro video script from your real experience only.</p>
+            <div class="card-foot">
+              <ul class="stack"><li>Claude</li><li>JavaScript</li><li>Word + PDF export</li></ul>
+            </div>
+          </article>
+
+          <article class="card project" data-kind="app">
+            <button class="shot scroll" type="button" data-src="previews/dayboard-full.jpg" data-title="Dayboard" data-tall><img src="previews/dayboard-full.jpg" alt="Dayboard's Today screen: a big clock, the one thing to do right now, the top 3 for today and the daily routine checklist" loading="lazy" width="900" height="1786"><span class="shot-note">Today screen, sample data</span><i class="ph ph-arrows-out" aria-hidden="true"></i></button>
+            <div class="card-top">
+              <span class="icon"><i class="ph-duotone ph-calendar-check" aria-hidden="true"></i></span>
+              <div><h3>Dayboard</h3><p class="kind">ADHD-friendly daily planner app</p></div>
+              <span class="badge">in testing</span>
+            </div>
+            <p class="desc">Plan the day in 2 minutes: brain dump, pick a top 3, follow a routine one step at a time. Reminders, focus timer, calendar and clocks in English, Filipino and Bisaya.</p>
+            <div class="card-foot">
+              <ul class="stack"><li>JavaScript</li><li>Installable</li><li>Works offline</li></ul>
+            </div>
+          </article>
+
+          <article class="card project" data-kind="ai">
             <div class="shot video"><video src="previews/kennycat.mp4" poster="previews/kennycat-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A KennyCat Short: a sleepy orange cat circles on the bed and settles down to rest"></video><span class="shot-note">A KennyCat Short</span></div>
             <div class="card-top">
               <span class="icon"><i class="ph-duotone ph-cat" aria-hidden="true"></i></span>
@@ -552,7 +611,7 @@ img { max-width: 100%; display: block; }
             </div>
           </article>
 
-          <article class="card project">
+          <article class="card project" data-kind="ai">
             <div class="shot video wide"><video src="previews/ghl-form-automation.mp4" poster="previews/ghl-form-automation-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="The GoHighLevel workflow builder: a form submission sends an internal notification with the lead's details, then a confirmation email to the lead"></video><span class="shot-note">GHL workflow builder</span></div>
             <div class="card-top">
               <span class="icon"><i class="ph-duotone ph-flow-arrow" aria-hidden="true"></i></span>
@@ -753,6 +812,25 @@ img { max-width: 100%; display: block; }
 
 <script>
 (function () {
+  /* Projects: filter by type (apps, websites, AI agents) */
+  (function () {
+    var grid = document.getElementById('projects-grid');
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.project'));
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+    function matches(card, f) { return f === 'all' || (' ' + card.getAttribute('data-kind') + ' ').indexOf(' ' + f + ' ') !== -1; }
+    buttons.forEach(function (b) {
+      var f = b.getAttribute('data-filter');
+      var n = cards.filter(function (c) { return matches(c, f); }).length;
+      b.querySelector('.count').textContent = n;
+      b.addEventListener('click', function () {
+        buttons.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        cards.forEach(function (c) { c.hidden = !matches(c, f); });
+        grid.classList.toggle('filtered', f !== 'all');
+      });
+    });
+  })();
+
   /* Tabs: one panel open at a time, kept in the address (#projects) so Back works */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   var ids = tabs.map(function (t) { return t.getAttribute('aria-controls'); });
