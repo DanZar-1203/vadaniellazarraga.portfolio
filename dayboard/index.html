@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dayboard: plan your day, then do one thing at a time</title>
+<meta name="claude:search" content="A landing page for Dayboard, a free day planner app made with ADHD in mind. It shows the app's screens, explains planning a top 3, a daily routine, one-thing-at-a-time focus and reminders, gives a download button for Android and steps to add it to an iPhone home screen, answers common questions, and has a Buy me a coffee box with a GCash QR code. Bold green, pink and black blocks, like a product launch page for a planner or productivity app.">
+<meta name="description" content="A free day planner made with ADHD in mind. Plan a top 3 in two minutes, keep your routine, and let Dayboard show you one thing at a time. For Android, iPhone and computers.">
+<meta name="theme-color" content="#00a86b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dayboard: plan your day, then do one thing at a time">
+<meta property="og:description" content="A free day planner made with ADHD in mind. Top 3, routine, reminders that ring, and a focus timer.">
+<meta property="og:image" content="img/today.jpg">
+<link rel="icon" href="app/icon-192.png">
+<link rel="apple-touch-icon" href="app/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0d1114);--ink:light-dark(#0b0b0b,#eef3f1);--muted:light-dark(#4f4f4f,#a3b0aa);--line:light-dark(#e2e2e2,#253038);
+--em:#00a86b;--onem:#04140d;--pink:light-dark(#ffd6e0,#3d1f29);--pinkink:light-dark(#5a1022,#ffd6e0);--blk:light-dark(#0b0b0b,#151c21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{line-height:1.06;margin:0 0 14px;letter-spacing:-.02em}
+h1{font-size:clamp(38px,6.4vw,72px);font-weight:800}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:22px;font-weight:800;letter-spacing:-.01em}
+p{margin:0 0 14px}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:inherit;font-weight:800;font-size:18px;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn svg{width:22px;height:22px;flex:none}
+:is(a,button,summary):focus-visible{outline:3px solid var(--em);outline-offset:3px}
+.mute{color:var(--muted);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* nav */
+nav.site{position:sticky;top:0;z-index:5;background:var(--em);color:var(--onem)}
+nav.site .wrap{display:flex;align-items:center;gap:6px;min-height:60px;overflow-x:auto;scrollbar-width:none}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;text-decoration:none;margin-right:auto;flex:none}
+.logo svg{width:28px;height:28px}
+nav.site .tab{flex:none;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+nav.site .tab:hover{background:rgba(0,0,0,.08)}
+@media(max-width:620px){nav.site .tab.opt{display:none}}
+
+/* hero */
+.hero{background:var(--em);color:var(--onem);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:36px;padding-bottom:0}
+.hero .say{padding-bottom:48px}
+.hero p.lead{font-size:clamp(18px,2vw,21px);max-width:560px}
+.hero .btn{border-color:var(--onem);background:var(--onem);color:#fff}
+.hero .btn.line{background:transparent;color:var(--onem)}
+.hero .mute{color:var(--onem);opacity:.8}
+.phones{position:relative;height:clamp(420px,52vw,600px);display:flex;justify-content:center;align-items:flex-end}
+.phone{width:clamp(200px,22vw,270px);aspect-ratio:390/844;border-radius:34px;border:9px solid #0b0b0b;background:#0b0b0b;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.28);flex:none}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.phones .phone:first-child{transform:translateY(-34px) rotate(-3deg);margin-right:-40px;z-index:1}
+.phones .phone:last-child{transform:translateY(10px) rotate(3deg)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .say{padding-bottom:0}.phones{height:auto;padding-top:10px;margin-bottom:-60px}.phone{width:min(44vw,230px)}}
+
+/* day steps */
+.day{padding:110px 0 70px}
+@media(min-width:821px){.day{padding-top:80px}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.steps article{display:flex;flex-direction:column;gap:12px}
+.steps .n{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.shot{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--pink);aspect-ratio:390/600}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.shot{max-width:420px}}
+
+/* features */
+.feats{background:var(--pink);color:var(--pinkink);padding:70px 0}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;margin-top:22px}
+.fgrid article{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start;padding:18px 0;border-top:2px solid currentColor}
+.fgrid .mini{border-radius:14px;overflow:hidden;aspect-ratio:390/560;border:2px solid currentColor}
+.fgrid .mini img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.fgrid .ic{width:120px;height:120px;border-radius:14px;border:2px solid currentColor;display:flex;align-items:center;justify-content:center}
+.fgrid .ic svg{width:60px;height:60px}
+.fgrid p{margin:0}
+.also{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+.also span{border:2px solid currentColor;border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
+@media(max-width:820px){.fgrid{grid-template-columns:minmax(0,1fr)}.fgrid article{grid-template-columns:96px minmax(0,1fr)}.fgrid .ic{width:96px;height:96px}}
+
+/* install */
+.get{padding:70px 0}
+.gets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:26px}
+.gets>div{border-top:4px solid var(--ink);padding-top:16px}
+.gets ol{padding-left:22px;margin:12px 0}
+.gets li{margin-bottom:8px}
+#qr{max-width:220px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+#qr svg{display:block;width:100%;height:auto}
+@media(max-width:900px){.gets{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
+details p{color:var(--muted)}
+.help{margin-top:30px;max-width:760px}
+
+/* faq */
+.faq{background:var(--blk);color:#fff;padding:70px 0}
+.faq details{border-color:rgba(255,255,255,.2)}
+.faq details p{color:#c9d3cf}
+.faq .wrap>div{max-width:820px}
+
+/* coffee */
+.coffee{background:var(--em);color:var(--onem);padding:56px 0}
+.coffee .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.coffee .wrap>div{flex:1 1 380px}
+.coffee .btn{background:var(--onem);color:#fff;border-color:var(--onem)}
+dialog{border:0;border-radius:22px;padding:0;width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dbody{padding:22px}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dh h2{font-size:28px;margin:0}
+.txt{background:none;border:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;min-height:44px;cursor:pointer}
+dialog img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#fff;margin:6px 0 14px}
+.gnum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--pink);color:var(--pinkink);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.gnum p{margin:0}
+.gnum b{display:block;font-size:24px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.gnum .btn{min-height:44px;font-size:16px;padding:0 16px}
+dialog .btn{width:100%}
+
+footer{padding:30px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+footer p{margin:0;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Page sections"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#ffd6e0" stroke="#04140d" stroke-width="6"/><path d="M32 18v15l9 7" stroke="#04140d" stroke-width="6" fill="none" stroke-linecap="round"/></svg>Dayboard</a>
+  <a class="tab opt" href="#how">How it works</a>
+  <a class="tab opt" href="#features">Features</a>
+  <a class="tab" href="#get">Install</a>
+  <a class="tab opt" href="#faq">FAQ</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="say">
+      <h1>Plan your day in 2 minutes. Then do one thing at a time.</h1>
+      <p class="lead">Dayboard is a free day planner made with ADHD in mind. You pick your top 3, it keeps your routine on track, reminds you when it's time, and always shows you the one next step.</p>
+      <div class="row">
+        <a class="btn" href="Dayboard.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3 1.4 1.4L12 17.4l-5.7-5.7 1.4-1.4 3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14v2H5z"/></svg>Download for Android</a>
+        <a class="btn line" href="app/">Open the web app</a>
+      </div>
+      <p class="mute" style="margin-top:14px">Free, no sign-up. English, Filipino and Bisaya. iPhone and computer work in the browser.</p>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone"><img src="img/today.jpg" width="780" height="1688" alt=""></div>
+      <div class="phone"><img src="img/focus.jpg" width="780" height="1688" alt=""></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="day" id="how">
+  <div class="wrap">
+    <h2>A day with Dayboard</h2>
+    <p class="mute" style="max-width:640px;font-size:17px">Built for busy, scattered minds. Less to remember, fewer choices at once, and a clear next step.</p>
+    <div class="steps">
+      <article><span class="n">1</span><div class="shot"><img src="img/plan.jpg" width="780" height="1688" loading="lazy" alt="The Plan your day screen: three tasks picked, with start times 9:30 AM and 11:00 AM."></div><h3>Empty your head, pick a top 3</h3><p>Write down everything on your mind, choose the three that matter most, and give them a start time if you want. It takes about two minutes.</p></article>
+      <article><span class="n">2</span><div class="shot"><img src="img/today.jpg" width="780" height="1688" loading="lazy" alt="The Today screen: the clock, 3 of 11 done today, and Right now: Take a 10-minute walk, with Done, Focus and Skip buttons."></div><h3>See only what's next</h3><p>The Today page shows one thing at a time from your routine and top 3. Tap Done, start a focus session, or skip it for now.</p></article>
+      <article><span class="n">3</span><div class="shot"><img src="img/focus.jpg" width="780" height="1688" loading="lazy" alt="The Focus screen: Take a 10-minute walk, with a countdown at 24:57 and buttons to pause, finish or stop."></div><h3>Focus without the noise</h3><p>Start a 10, 15, 25 or 45 minute focus session on one task. When it ends, Dayboard reminds you to take a short break.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="feats" id="features">
+  <div class="wrap">
+    <h2>Made for days that get away from you</h2>
+    <div class="fgrid">
+      <article><div class="mini"><img src="img/routine.jpg" width="780" height="1688" loading="lazy" alt="The Routine screen: morning steps with times and a 3-day routine streak."></div><div><h3>A routine that sticks</h3><p>Set morning, afternoon and evening steps. Tick them off on the Today page and build a streak. Steps with a time ring like a reminder.</p></div></article>
+      <article><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg></div><div><h3>Reminders that don't let you forget</h3><p>Reminders, alarms, routine steps and timers ring on your phone, even when the Android app is closed. A morning nudge asks you to plan your day, and an evening one helps you get tomorrow ready.</p></div></article>
+      <article><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 5h16v3H4zm3 5.5h13v3H7zM10 16h10v3H10z"/></svg></div><div><h3>Big tasks, smaller steps</h3><p>Stuck on something big? Break it into steps small enough to start in two minutes. Dayboard shows you the next small step.</p></div></article>
+      <article><div class="mini"><img src="img/dark.jpg" width="780" height="1688" loading="lazy" alt="Dayboard in dark mode with blue color, in Bisaya."></div><div><h3>Make it yours</h3><p>Light or dark, six colors, a calm mode with fewer colors and a softer chime, bigger text, and English, Filipino or Bisaya.</p></div></article>
+    </div>
+    <div class="also" aria-label="Also inside"><span>Month calendar</span><span>To-do list</span><span>World clock</span><span>Alarms</span><span>Timer</span><span>Stopwatch</span><span>Backup and restore</span></div>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <div class="wrap">
+    <h2>Get Dayboard</h2>
+    <p class="mute" style="font-size:17px">Free, with no account. Your plans stay on your own device.</p>
+    <div class="gets">
+      <div id="android">
+        <h3>Android phones and tablets</h3>
+        <a class="btn" href="Dayboard.apk" download>Download for Android</a>
+        <p class="mute" style="margin-top:10px">About 0.1 MB. Needs Android 7 or newer.</p>
+        <ol>
+          <li>Open this page in Chrome and tap <b>Download for Android</b>. If your browser warns you about the file, tap <b>Download anyway</b>.</li>
+          <li>When it finishes, tap <b>Open</b>. You can also find <b>Dayboard.apk</b> in your Downloads folder.</li>
+          <li>If your phone blocks it, tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.</li>
+          <li>Tap <b>Install</b>, then <b>Open</b>.</li>
+          <li>When Dayboard asks to send notifications, tap <b>Allow</b> so reminders ring even while the app is closed.</li>
+        </ol>
+        <p class="mute">Your phone shows a warning because the app isn't on Google Play yet. You can turn <b>Allow from this source</b> off again after installing.</p>
+      </div>
+      <div id="iphone">
+        <h3>iPhone and iPad</h3>
+        <p>There's nothing to download. You add Dayboard to your Home Screen from Safari.</p>
+        <ol>
+          <li>Open this page in <b>Safari</b> and tap <b>Open the web app</b>.</li>
+          <li>Tap the <b>Share</b> button, the square with an arrow pointing up. If you don't see it, tap the <b>three dots</b> first.</li>
+          <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+          <li>From now on, open Dayboard from its icon on your Home Screen.</li>
+        </ol>
+        <p class="mute">On iPhone and iPad, reminders pop up while Dayboard is open.</p>
+      </div>
+      <div id="computer">
+        <h3>Computer</h3>
+        <p>Dayboard works in any modern browser. Keep the tab open and reminders pop up with a chime.</p>
+        <a class="btn line" href="app/">Open the web app</a>
+        <div id="qrbox" hidden style="margin-top:18px"><div id="qr"></div><p class="mute" style="margin-top:8px"><b>Want it on your phone?</b> Point your phone's camera here.</p></div>
+      </div>
+    </div>
+    <div class="help">
+      <h3>Having trouble?</h3>
+      <details><summary>I opened this page from Messenger or Facebook</summary><p>Installing may not work there. Open the menu and choose to open the page in your browser. Use Chrome on Android or Safari on iPhone.</p></details>
+      <details><summary>My phone says "App not installed"</summary><p>Check that you have Android 7 or newer and some free storage, then download the file again.</p></details>
+      <details><summary>Reminders don't ring on my Android phone</summary><p>Open your phone's Settings, go to Apps, then Dayboard, then Notifications, and turn them on. Some phones also stop apps in the background to save battery. Set Dayboard's battery use to Unrestricted.</p></details>
+      <details><summary>I already used Dayboard in the browser</summary><p>The installed app starts empty. In the browser version, open Settings, tap Copy backup, and paste it into Restore backup in the app's Settings.</p></details>
+      <details><summary>How do I update the Android app?</summary><p>Download it here again and install it over the old one. Your plans stay. Don't uninstall the old one first, because that deletes them.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap"><div>
+    <h2>Questions</h2>
+    <details><summary>Is it really free?</summary><p>Yes. Every feature is free, with no ads and no account.</p></details>
+    <details><summary>Do I need an ADHD diagnosis to use it?</summary><p>No. Dayboard is for anyone who finds it hard to plan the day, start tasks or remember routines. It's a planner, not a medical tool.</p></details>
+    <details><summary>Who can see my plans?</summary><p>Nobody else. Everything is saved only on your device, and Dayboard doesn't send it anywhere. If you lose the device, your plans are gone, so copy a backup in Settings now and then.</p></details>
+    <details><summary>Does it work without internet?</summary><p>Yes. The Android app works offline, and the web app works offline after the first time you open it.</p></details>
+    <details><summary>Which languages does it speak?</summary><p>English, Filipino and Bisaya. Change it anytime in Settings.</p></details>
+  </div></div>
+</section>
+
+<section class="coffee"><div class="wrap">
+  <div><h2>Did Dayboard help you get through your day?</h2><p style="margin:0">Dayboard is made by one person. A coffee helps keep it free.</p></div>
+  <button type="button" class="btn" id="coffee" aria-haspopup="dialog">Buy me a Coffee</button>
+</div></section>
+</main>
+
+<dialog id="cup" aria-labelledby="cupt"><div class="dbody">
+  <div class="dh"><h2 id="cupt">Buy me a Coffee</h2><button type="button" class="txt" id="cupx">Close</button></div>
+  <p style="margin-top:8px">If Dayboard helps you, you can send me a little something through GCash. Any amount is welcome, and the app works the same either way. Salamat!</p>
+  <img src="img/gcash-qr.png" width="760" height="880" loading="lazy" alt="GCash QR code for DA*****A Z.">
+  <div class="gnum"><p>Or send to this GCash number:<b id="gnum">09934502346</b></p><button type="button" class="btn" id="gcopy">Copy number</button></div>
+  <p class="mute" id="gsaid" role="status"></p>
+  <p><b>On this phone?</b> Save the QR code, then open GCash, tap QR and upload it from your photos.</p>
+  <p><b>On a computer?</b> Scan it with the GCash app on your phone.</p>
+  <a class="btn" href="img/gcash-qr.png" download="Dayboard-GCash-QR.png">Save QR code</a>
+  <p class="mute" style="margin-top:12px">Before you send, check that GCash shows the name DA*****A Z.</p>
+</div></dialog>
+
+<footer><div class="wrap"><b class="logo" style="font-size:19px;margin:0">Dayboard</b><p>Made in the Philippines by <a href="https://daniellazarragaportfolio.pages.dev/">Daniella Zarraga</a></p></div></footer>
+
+<script src="qrcode.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+// Computers get a QR code that opens this page on a phone.
+const phone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)||matchMedia('(pointer:coarse)').matches;
+if(!phone&&/^https?:/.test(location.protocol)&&!/claude\.(ai|site)|claudeusercontent/.test(location.hostname)&&window.qrcode){
+  try{const q=qrcode(0,'M');q.addData(location.origin+'/');q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:12,scalable:true});$('#qrbox').hidden=false}catch(e){}
+}
+// Buy me a Coffee: Close, the Escape key or a tap outside shuts it.
+const cup=$('#cup');
+$('#coffee').addEventListener('click',()=>{if(cup.showModal)cup.showModal();else cup.setAttribute('open','');cup.scrollTop=0});
+$('#cupx').addEventListener('click',()=>cup.close?cup.close():cup.removeAttribute('open'));
+cup.addEventListener('click',e=>{if(e.target!==cup)return;const r=cup.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cup.close()});
+// Copy the GCash number. If the browser refuses, select it so it can be copied by hand.
+$('#gcopy').addEventListener('click',async()=>{
+  let ok=true;try{await navigator.clipboard.writeText($('#gnum').textContent)}catch(e){ok=false;getSelection().selectAllChildren($('#gnum'))}
+  $('#gsaid').textContent=ok?'Number copied. Paste it in GCash under Send.':'Press and hold the number to copy it.';
+});
+}
+</script>
+</body>
+</html>
