@@ -752,8 +752,27 @@ function nativeSync(){if(!NATIVE)return;clearTimeout(syncT);syncT=setTimeout(()=
 
 /* ---------- routing ---------- */
 const VIEWS=['today','plan','routine','todo','reminders','calendar','clock','settings'];
-function route(){if(location.hash==='#plan-tomorrow'){planFor='tomorrow';planPicks=null;history.replaceState(null,'','#plan')}const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';for(const x of VIEWS)$('v-'+x).hidden=x!==v;document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(v==='plan'?'today':v)?'page':'false'));if(v==='plan')renderPlan()}
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+function route(){if(location.hash==='#plan-tomorrow'){planFor='tomorrow';planPicks=null;history.replaceState(null,'','#plan')}const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(v==='plan'?'today':v)?'page':'false'));if(v==='plan')renderPlan();swapTo(v)}
+/* Page change: the old page's blocks fade out one after another, 70ms apart, then the new page's blocks arrive in the same order. */
+let curView=null,swapTok=0,swapAnims=[];
+const blocks=el=>[...el.children].filter(c=>!c.hidden&&getComputedStyle(c).display!=='none');
+function swapTo(v){
+  const tok=++swapTok,next=$('v-'+v),prev=curView&&curView!==v?$('v-'+curView):null;curView=v;
+  const still=!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  swapAnims.forEach(a=>a.cancel());swapAnims=[];
+  const show=()=>{
+    if(tok!==swapTok)return;swapAnims.forEach(a=>a.cancel());swapAnims=[];
+    for(const x of VIEWS)$('v-'+x).hidden=x!==v;scrollTo(0,0);
+    if(still||!next.animate)return;
+    swapAnims=blocks(next).map((b,i)=>b.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:300,delay:Math.min(i,8)*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+  };
+  if(!prev||prev.hidden||still||!prev.animate){show();return}
+  const out=blocks(prev).filter(b=>b.getBoundingClientRect().top<innerHeight);
+  if(!out.length){show();return}
+  swapAnims=out.map((b,i)=>b.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6px)'}],{duration:180,delay:i*70,easing:'ease-in',fill:'forwards'}));
+  Promise.all(swapAnims.map(a=>a.finished.catch(()=>{}))).then(show);
+}
+addEventListener('hashchange',route);
 const go=v=>{if(location.hash!=='#'+v)location.hash=v;else route()};
 
 /* ---------- today ---------- */
